@@ -1,11 +1,5 @@
 *~
-/gamebuild
-/library/tests/libraryunittests/build
-/library/tests/nettest/build
-/library/tools/commandlineconverter/build
-/library/tools/genericdatacodegenerator/build
-/library/tools/editor/build
-/library/tools/uieditor/build
+/asset_build
 /local/mastering/output
 /local/game/build
-
+/converter.log

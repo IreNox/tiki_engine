@@ -1,15 +1,15 @@
 #include "tiki/game/game.hpp"
 
 #include "tiki/base/timer.hpp"
-#include "tiki/debugrenderer/debugrenderer.hpp"
-#include "tiki/gamestates/applicationstate.hpp"
-#include "tiki/gamestates/basicteststate.hpp"
-#include "tiki/gamestates/creditsstate.hpp"
-#include "tiki/gamestates/introstate.hpp"
-#include "tiki/gamestates/menustate.hpp"
-#include "tiki/gamestates/playstate.hpp"
-#include "tiki/gamestates/teststate.hpp"
-#include "tiki/renderer/renderview.hpp"
+#include "tiki/debug_renderer/debug_renderer.hpp"
+#include "tiki/game_states/application_state.hpp"
+#include "tiki/game_states/basic_test_state.hpp"
+#include "tiki/game_states/credits_state.hpp"
+#include "tiki/game_states/intro_state.hpp"
+#include "tiki/game_states/menu_state.hpp"
+#include "tiki/game_states/physics_test_state.hpp"
+#include "tiki/game_states/play_state.hpp"
+#include "tiki/game_states/test_state.hpp"
 
 namespace tiki
 {
@@ -22,41 +22,27 @@ namespace tiki
 		CreditsState		creditsState;
 		TestState			testState;
 		BasicTestState		basicTestState;
+		PhysicsTestState	physicsTestState;
 	};
 
-	static GameStates getStartState()
+	void Game::startTransition( const GameTransitionData& data )
 	{
-#if TIKI_DISABLED( TIKI_BUILD_MASTER )
-		char userName[ 32u ];
-		platform::getUserName( userName, TIKI_COUNT( userName ) );
-
-		if ( isStringEquals( userName, "Tim") ||
-			 isStringEquals( userName, "tim.boden" ) ||
-			 isStringEquals( userName, "tbode" ) ||
-			 isStringEquals( userName, "mail" ) )
-		{
-			return GameStates_Test;
-			//return GameStates_BasicTest;
-			//return GameStates_Play;
-		}
-#endif
-
-		return GameStates_Play;
+		m_transitionData = data;
+		m_gameFlow.startTransition( data.state );
 	}
 
 	void Game::fillGameParameters( GameApplicationParamters& parameters )
 	{
-		parameters.screenWidth	= 1280;
-		parameters.screenHeight	= 720;
-
-		parameters.graphicsMode = GraphicsRendererMode_Hardware;
+		parameters.screenWidth		= 1280u;
+		parameters.screenHeight		= 720u;
+		parameters.backBufferFormat	= PixelFormat_R10G10B10A2;
 
 #if TIKI_ENABLED( TIKI_BUILD_MASTER )
-		parameters.pGamebuildPath = "./gamebuild/";
+		parameters.assetBuildPath = Path( "./asset_build/" );
 #elif TIKI_ENABLED( TIKI_BUILD_DEBUG )
 		if ( !debug::isDebuggerActive() )
 		{
-			parameters.pGamebuildPath = "../../../gamebuild/";
+			parameters.assetBuildPath = Path( "../../../asset_build/" );
 		}
 #endif
 	}
@@ -66,31 +52,35 @@ namespace tiki
 		GraphicsSystem& graphicsSystem		= getGraphicsSystem();
 		ResourceManager& resourceManager	= getResourceManager();
 
+		EntityTemplateGenericDataResource::registerResourceType( resourceManager );
+
 		m_resourceRequestPool.create( resourceManager );
 
-		m_pStates = TIKI_MEMORY_NEW_OBJECT( States );
+		m_pStates = TIKI_NEW_ZERO( States );
 		m_pStates->applicationState.create( this );
 		m_pStates->introState.create( &m_pStates->applicationState );
 		m_pStates->menuState.create( this, &m_pStates->applicationState );
 		m_pStates->playState.create( this, &m_pStates->applicationState );
 		m_pStates->testState.create( this, &m_pStates->applicationState );
 		m_pStates->basicTestState.create( this );
+		m_pStates->physicsTestState.create( this );
 
 		GameStateDefinition gameDefinition[] =
 		{
 			{ nullptr,								0u,	0u,										"Root" },
-				{ &m_pStates->applicationState,		0u,	ApplicationStateTransitionSteps_Count,	"ApplicationState" },	// F5
+				{ &m_pStates->applicationState,		0u,	ApplicationStateTransitionSteps_Count,	"ApplicationState" },
 					{ &m_pStates->introState,		1u,	IntroStateTransitionSteps_Count,		"IntroState" },			// F6
 					{ &m_pStates->menuState,		1u,	MenuStateTransitionSteps_Count,			"MenuState" },			// F7
 					{ &m_pStates->playState,		1u,	PlayStateTransitionSteps_Count,			"PlayState" },			// F8
 					{ &m_pStates->creditsState,		1u,	CreditsStateTransitionSteps_Count,		"CreditsState" },		// F9
 					{ &m_pStates->testState,		1u,	TestStateTransitionSteps_Count,			"TestState" },			// F10
-				{ &m_pStates->basicTestState,		0u,	BasicTestStateTransitionSteps_Count,	"BasicTestState" }		// F11
+				{ &m_pStates->basicTestState,		0u,	BasicTestStateTransitionSteps_Count,	"BasicTestState" },		// F11
+				{ &m_pStates->physicsTestState,		0u,	PhysicsTestStateTransitionSteps_Count,	"PhysicsTestState" }	// F12
 		};
-		TIKI_COMPILETIME_ASSERT( TIKI_COUNT( gameDefinition ) == GameStates_Count );
+		TIKI_COMPILETIME_ASSERT( TIKI_COUNT( gameDefinition ) == GameState_Count );
 
 		m_gameFlow.create( gameDefinition, TIKI_COUNT( gameDefinition ) );
-		m_gameFlow.startTransition( getStartState() );
+		startFirstTransition();
 
 		if ( !m_touchSystem.create( graphicsSystem, resourceManager ) )
 		{
@@ -114,7 +104,7 @@ namespace tiki
 				m_gameFlow.update();
 			}
 
-			m_gameFlow.startTransition( GameStates_Root );
+			m_gameFlow.startTransition( GameState_Root );
 
 			while ( m_gameFlow.isInTransition() )
 			{
@@ -134,9 +124,12 @@ namespace tiki
 			m_pStates->creditsState.dispose();
 			m_pStates->testState.dispose();
 			m_pStates->basicTestState.dispose();
+			m_pStates->physicsTestState.dispose();
 
-			TIKI_MEMORY_DELETE_OBJECT( m_pStates );
+			TIKI_DELETE( m_pStates );
 		}
+
+		EntityTemplateGenericDataResource::unregisterResourceType( resourceManager );
 
 		m_resourceRequestPool.dispose();
 	}
@@ -152,7 +145,7 @@ namespace tiki
 		for (uint i = 0u; i < m_touchSystem.getInputEventCount(); ++i)
 		{
 			processGameInputEvent( m_touchSystem.getInputEventByIndex( i ) );
-		} 
+		}
 
 		m_resourceRequestPool.update();
 		m_gameFlow.update();
@@ -170,13 +163,13 @@ namespace tiki
 		m_touchSystem.render( getImmediateRenderer() );
 
 #if TIKI_DISABLED( TIKI_BUILD_MASTER )
-		if( m_gameFlow.isInState( GameStates_Play ) )
+		if( m_gameFlow.isInState( GameState_PhysicsTest ) )
 		{
-			debugrenderer::flush( getImmediateRenderer(), m_pStates->playState.getRenderView().getCamera() );
+			debugrenderer::flush( getImmediateRenderer(), m_pStates->physicsTestState.getCamera() );
 		}
-		else if( m_gameFlow.isInState( GameStates_Test ) )
+		else if( m_gameFlow.isInState( GameState_Application ) )
 		{
-			debugrenderer::flush( getImmediateRenderer(), m_pStates->testState.getRenderView().getCamera() );
+			debugrenderer::flush( getImmediateRenderer(), m_pStates->applicationState.getRenderer().getCamera() );
 		}
 #endif
 	}
@@ -188,17 +181,17 @@ namespace tiki
 			return true;
 		}
 
-		if ( !m_gameFlow.isInTransition() )
-		{
-			for (int i = 0; i < (int)m_gameFlow.getStateCount() - 1; ++i)
-			{
-				if ( inputEvent.eventType == InputEventType_Keyboard_Down && inputEvent.data.keybaordKey.key == (KeyboardKey)( KeyboardKey_F5 + i ) )
-				{
-					m_gameFlow.startTransition( i + 1 );
-					return true;
-				}
-			}
-		}
+		//if ( !m_gameFlow.isInTransition() )
+		//{
+		//	for (int i = 0; i < (int)m_gameFlow.getStateCount() - 2; ++i)
+		//	{
+		//		if ( inputEvent.eventType == InputEventType_Keyboard_Down && inputEvent.data.keybaordKey.key == (KeyboardKey)( KeyboardKey_F6 + i ) )
+		//		{
+		//			m_gameFlow.startTransition( i + 2 );
+		//			return true;
+		//		}
+		//	}
+		//}
 
 		return m_gameFlow.processInputEvent( inputEvent );
 	}
@@ -207,10 +200,57 @@ namespace tiki
 	{
 		m_gameFlow.processWindowEvent( windowEvent );
 	}
-	
+
+	void Game::startFirstTransition()
+	{
+#if TIKI_DISABLED( TIKI_BUILD_MASTER )
+		char userName[ 32u ];
+		platform::getUserName( userName, TIKI_COUNT( userName ) );
+
+		if( isStringEquals( userName, "tim" ) ||
+			isStringEquals( userName, "tim.boden" ) ||
+			isStringEquals( userName, "mail" ) )
+		{
+			//return GameState_PhysicsTest;
+			//return GameState_Test;
+			//return GameState_BasicTest;
+			//return GameState_Play;
+			//startTransition( GameTransitionData::createPlay( "level1" ) );
+			GameTransitionData transitionData;
+			transitionData.state = GameState_Test;
+			startTransition( transitionData );
+			return;
+		}
+#endif
+
+		startTransition( GameTransitionData::createMenu() );
+	}
+
 	GameApplication& framework::getGame()
 	{
 		static Game game;
 		return game;
+	}
+
+	GameTransitionData GameTransitionData::createMenu()
+	{
+		GameTransitionData data;
+		data.state			= GameState_Menu;
+		return data;
+	}
+
+	GameTransitionData GameTransitionData::createPlay( const DynamicString& levelName )
+	{
+		GameTransitionData data;
+		data.state			= GameState_Play;
+		data.play.levelName = levelName;
+		return data;
+	}
+
+	GameTransitionData GameTransitionData::createExit()
+	{
+		GameTransitionData data;
+		data.state			= GameState_Root;
+		return data;
 	}
 }
