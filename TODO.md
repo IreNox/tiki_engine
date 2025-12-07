@@ -1,0 +1,11 @@
+- Check what of this list is still nessary
+- Use I'm UI
+- Fix Shader reloading(watch all files)
+- Implement GraphicsPipline object
+- Change to Forward rendering?
+- Physically-Based Rendering
+- Implement usable Tools
+- Implement reflection with objy
+- Shadows (ray tracer?)
+- Implement Particles
+- Fix math
