@@ -1,5 +1,11 @@
 *~
 /asset_build
-/local/mastering/output
-/local/game/build
-/converter.log
+#/converter.log
+
+/tests/libraryunittests/build
+/tests/nettest/build
+/tools/command_line_converter/build
+/tools/generic_data_code_generator/build
+/tools/resource_code_generator/build
+/tools/editor/build
+/tools/editor/build
