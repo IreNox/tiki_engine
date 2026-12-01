@@ -22,3 +22,5 @@ module:add_library_dir( "$(DXSDK_DIR)Lib/x64", nil, "x64" );
 module:add_library_file( "dxguid" );
 module:add_library_file( "dinput8" );
 module:add_library_file( "xinput" );
+
+module:add_dependency( "runtime/window" );

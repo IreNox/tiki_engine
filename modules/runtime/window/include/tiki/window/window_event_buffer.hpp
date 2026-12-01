@@ -2,7 +2,7 @@
 
 #include "tiki/base/types.hpp"
 #include "tiki/container/queue.hpp"
-#include "tiki/runtime_shared/window_event.hpp"
+#include "tiki/window/window_event.hpp"
 
 namespace tiki
 {
@@ -10,13 +10,13 @@ namespace tiki
 	{
 	public:
 
-		bool						create( uint maxEventCount );
+		bool						create( uintsize maxEventCount );
 		void						dispose();
 
 		bool						popEvent( WindowEvent& targetEvent );
 		WindowEvent&				pushEvent( WindowEventType type );
 
-		uint						getEventCount() const;
+		uintsize					getEventCount() const;
 
 	private:
 

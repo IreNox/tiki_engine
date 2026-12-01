@@ -10,7 +10,8 @@ namespace tiki
 	class GraphicsSystem;
 	class ImmediateRenderer;
 	class InputSystem;
-	class MainWindow;
+	class Window;
+	class WindowSystem;
 	class ResourceManager;
 	class Timer;
 	struct BaseApplicationkData;
@@ -47,7 +48,9 @@ namespace tiki
 
 		int								run();
 
-		MainWindow&						getMainWindow() const;
+		WindowSystem&					getWindowSystem() const;
+		// The framework owns the primary window for the lifetime of the application.
+		Window&						getMainWindow() const;
 		GraphicsSystem&					getGraphicsSystem() const;
 		ResourceManager&				getResourceManager() const;
 		InputSystem&					getInputSystem() const;

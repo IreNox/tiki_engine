@@ -1,5 +1,5 @@
 
-#include "tiki/framework/mainwindow.hpp"
+#include "tiki/window/window_system.hpp"
 
 #include "tiki/base/memory.hpp"
 
@@ -8,15 +8,15 @@
 
 namespace tiki
 {
-	MainWindow::MainWindow()
+	Window::Window()
 	{
 	}
 
-	MainWindow::~MainWindow()
+	Window::~Window()
 	{
 	}
 	
-	bool MainWindow::create( const WindowParameters& params )
+	bool Window::create( const WindowParameters& params )
 	{
 		m_platformData.pWindow = SDL_CreateWindow(
 			params.pWindowTitle,
@@ -27,10 +27,20 @@ namespace tiki
 			SDL_WINDOW_SHOWN | SDL_WINDOW_INPUT_GRABBED | SDL_WINDOW_INPUT_FOCUS | SDL_WINDOW_MOUSE_FOCUS | SDL_WINDOW_RESIZABLE
 		);
 
+		if( !m_platformData.pWindow )
+		{
+			return false;
+		}
+		if( !m_eventBuffer.create( params.maxWindowEvents ) )
+		{
+			dispose();
+			return false;
+		}
+		m_eventBuffer.pushEvent( WindowEventType_Create );
 		return true;
 	}
 
-	void MainWindow::dispose()
+	void Window::dispose()
 	{
 		SDL_DestroyWindow( m_platformData.pWindow );
 		m_platformData.pWindow = nullptr;
@@ -38,11 +48,34 @@ namespace tiki
 		m_eventBuffer.dispose();
 	}
 
-	void MainWindow::update()
+	void WindowSystem::update()
 	{
 	}
 
-	WindowHandle MainWindow::getHandle() const
+	void WindowSystem::processEvent( const SDL_Event& event )
+	{
+		for( Window* window : m_windows )
+		{
+			if( event.type == SDL_QUIT || (event.type == SDL_WINDOWEVENT && event.window.windowID == SDL_GetWindowID( window->m_platformData.pWindow )) )
+			{
+				WindowPlatform::processEvent( *window, event );
+			}
+		}
+	}
+
+	sint2 Window::getPosition() const
+	{
+		int x, y;
+		SDL_GetWindowPosition( m_platformData.pWindow, &x, &y );
+		return { x, y };
+	}
+
+	uint2 Window::getSize() const
+	{
+		return getClientSize();
+	}
+
+	WindowHandle Window::getHandle() const
 	{
 		SDL_SysWMinfo info;
 		SDL_VERSION( &info.version );
@@ -55,7 +88,7 @@ namespace tiki
 		return InvalidWindowHandle;
 	}
 
-	uint2 MainWindow::getClientSize() const
+	uint2 Window::getClientSize() const
 	{
 		int width;
 		int height;
@@ -65,12 +98,12 @@ namespace tiki
 		return size;
 	}
 
-	WindowEventBuffer& MainWindow::getEventBuffer()
+	WindowEventBuffer& Window::getEventBuffer()
 	{
 		return m_eventBuffer;
 	}
 
-	void MainWindowPlatform::processEvent( MainWindow& mainWindow, const SDL_Event& sdlEvent )
+	void WindowPlatform::processEvent( Window& mainWindow, const SDL_Event& sdlEvent )
 	{
 		switch ( sdlEvent.type )
 		{
@@ -87,10 +120,14 @@ namespace tiki
 		}
 	}
 
-	void MainWindowPlatform::processWindowEvent( WindowEventBuffer& eventBuffer, const SDL_WindowEvent& windowEvent )
+	void WindowPlatform::processWindowEvent( WindowEventBuffer& eventBuffer, const SDL_WindowEvent& windowEvent )
 	{
-		switch ( windowEvent.type )
+		switch ( windowEvent.event )
 		{
+		case SDL_WINDOWEVENT_CLOSE:
+			eventBuffer.pushEvent( WindowEventType_Close );
+			break;
+
 		case SDL_WINDOWEVENT_RESIZED:
 			{
 				WindowEvent& event				= eventBuffer.pushEvent( WindowEventType_SizeChanged );
@@ -104,8 +141,8 @@ namespace tiki
 		}
 	}
 
-	void MainWindowPlatform::processQuitEvent( WindowEventBuffer& eventBuffer, const SDL_QuitEvent& quitEvent )
+	void WindowPlatform::processQuitEvent( WindowEventBuffer& eventBuffer, const SDL_QuitEvent& quitEvent )
 	{
-		eventBuffer.pushEvent( WindowEventType_Destroy );
+		eventBuffer.pushEvent( WindowEventType_Close );
 	}
 }

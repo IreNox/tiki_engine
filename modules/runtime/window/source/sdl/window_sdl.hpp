@@ -9,11 +9,11 @@ struct SDL_WindowEvent;
 
 namespace tiki
 {
-	class MainWindow;
+	class Window;
 
-	struct MainWindowPlatformData
+	struct WindowPlatformData
 	{
-		MainWindowPlatformData()
+		WindowPlatformData()
 		{
 			pWindow = nullptr;
 		}
@@ -21,11 +21,11 @@ namespace tiki
 		SDL_Window*		pWindow;
 	};
 
-	class MainWindowPlatform
+	class WindowPlatform
 	{
 	public:
 
-		static void		processEvent( MainWindow& mainWindow, const SDL_Event& sdlEvent );
+		static void		processEvent( Window& mainWindow, const SDL_Event& sdlEvent );
 
 	private:
 

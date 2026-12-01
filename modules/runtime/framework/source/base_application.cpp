@@ -5,7 +5,7 @@
 #include "tiki/base/timer.hpp"
 #include "tiki/debug_renderer/debug_renderer.hpp"
 #include "tiki/framework/framework_factories.hpp"
-#include "tiki/framework/main_window.hpp"
+#include "tiki/window/window_system.hpp"
 #include "tiki/graphics/graphics_system.hpp"
 #include "tiki/graphics/immediate_renderer.hpp"
 #include "tiki/input/input_system.hpp"
@@ -21,7 +21,8 @@ namespace tiki
 {
 	struct BaseApplicationkData
 	{
-		MainWindow				mainWindow;
+		WindowSystem			windowSystem;
+		Window*					pMainWindow = nullptr;
 		GraphicsSystem			graphicSystem;
 		InputSystem				inputSystem;
 
@@ -75,9 +76,14 @@ namespace tiki
 		return resultValue;
 	}
 
-	MainWindow& BaseApplication::getMainWindow() const
+	WindowSystem& BaseApplication::getWindowSystem() const
 	{
-		return m_pBaseData->mainWindow;
+		return m_pBaseData->windowSystem;
+	}
+
+	Window& BaseApplication::getMainWindow() const
+	{
+		return *m_pBaseData->pMainWindow;
 	}
 
 	GraphicsSystem& BaseApplication::getGraphicsSystem() const
@@ -158,17 +164,18 @@ namespace tiki
 
 		loadWindowParameters( windowParams );
 
-		if( !m_pBaseData->mainWindow.create( windowParams ) )
+		m_pBaseData->pMainWindow = getWindowSystem().createWindow( windowParams );
+		if( m_pBaseData->pMainWindow == nullptr )
 		{
-			TIKI_TRACE_ERROR( "[BaseApplication] Could not create MainWindow.\n" );
+			TIKI_TRACE_ERROR( "[BaseApplication] Could not create Window.\n" );
 			return false;
 		}
 
-		const uint2 windowSize			= m_pBaseData->mainWindow.getClientSize();
+		const uint2 windowSize			= getMainWindow().getClientSize();
 
 		GraphicsSystemParameters graphicsParams;
 		graphicsParams.fullScreen		= m_parameters.fullScreen;
-		graphicsParams.pWindowHandle	= m_pBaseData->mainWindow.getHandle();
+		graphicsParams.pWindowHandle	= getMainWindow().getHandle();
 		graphicsParams.backBufferWidth	= TIKI_MAX( windowSize.x, 16u );
 		graphicsParams.backBufferHeight	= TIKI_MAX( windowSize.y, 16u );
 		graphicsParams.backBufferFormat	= m_parameters.backBufferFormat;
@@ -200,7 +207,7 @@ namespace tiki
 		m_pBaseData->genericDataFactories.create( m_pBaseData->resourceManager );
 
 		InputSystemParameters inputParams;
-		inputParams.windowHandle	= m_pBaseData->mainWindow.getHandle();
+		inputParams.windowHandle	= getMainWindow().getHandle();
 		inputParams.instanceHandle	= platform::getInstanceHandle();
 
 		if( !m_pBaseData->inputSystem.create( inputParams ) )
@@ -229,7 +236,10 @@ namespace tiki
 		debugrenderer::shutdown( m_pBaseData->resourceManager );
 #endif
 
-		saveWindowParameters();
+		if( m_pBaseData->pMainWindow != nullptr )
+		{
+			saveWindowParameters();
+		}
 
 		m_pBaseData->immediateRenderer.dispose( m_pBaseData->graphicSystem, m_pBaseData->resourceManager );
 		m_pBaseData->inputSystem.dispose();
@@ -238,7 +248,7 @@ namespace tiki
 		m_pBaseData->resourceFactories.dispose( m_pBaseData->resourceManager );
 		m_pBaseData->resourceManager.dispose();
 		m_pBaseData->gamebuildFileSystem.dispose();
-		m_pBaseData->mainWindow.dispose();
+
 	}
 
 	void BaseApplication::loadWindowParameters( WindowParameters& parameters )
@@ -297,8 +307,8 @@ namespace tiki
 
 		XmlElement* pRootNode = configDocument.createChild( "config" );
 
-		const sint2 windowPosition	= m_pBaseData->mainWindow.getPosition();
-		const uint2 windowSize		= m_pBaseData->mainWindow.getSize();
+		const sint2 windowPosition	= getMainWindow().getPosition();
+		const uint2 windowSize		= getMainWindow().getSize();
 		pRootNode->createChild( "positionX" )->setValue( string_tools::toString( windowPosition.x ).cStr() );
 		pRootNode->createChild( "positionY" )->setValue( string_tools::toString( windowPosition.y ).cStr() );
 		pRootNode->createChild( "sizeX" )->setValue( string_tools::toString( windowSize.x ).cStr() );
@@ -312,13 +322,13 @@ namespace tiki
 		bool wantToShutdown = false;
 
 		m_pBaseData->frameTimer.update();
-		m_pBaseData->mainWindow.update();
+		getWindowSystem().update();
 		m_pBaseData->resourceManager.update();
 		m_pBaseData->inputSystem.update();
 
 		updatePlatform();
 
-		WindowEventBuffer& windowEventBuffer = m_pBaseData->mainWindow.getEventBuffer();
+		WindowEventBuffer& windowEventBuffer = getMainWindow().getEventBuffer();
 
 		WindowEvent windowEvent;
 		while ( windowEventBuffer.popEvent( windowEvent ) )

@@ -1,10 +1,10 @@
-#include "tiki/runtime_shared/window_event_buffer.hpp"
+#include "tiki/window/window_event_buffer.hpp"
 
 namespace tiki
 {
-	bool WindowEventBuffer::create( uintreg maxEventCount )
+	bool WindowEventBuffer::create( uintsize maxEventCount )
 	{
-		return m_events.create( maxEventCount );
+		return maxEventCount > 0u && maxEventCount < uintsize( -1 ) && m_events.create( maxEventCount + 1u );
 	}
 
 	void WindowEventBuffer::dispose()
@@ -19,7 +19,7 @@ namespace tiki
 
 	WindowEvent& WindowEventBuffer::pushEvent( WindowEventType type )
 	{
-		if ( m_events.getCount() > 0u && ( m_events.getBottom().type == type || m_events.getCount() == m_events.getCapacity() ) )
+		if ( m_events.getCount() > 0u && ( m_events.getBottom().type == type || m_events.isFull() ) )
 		{
 			WindowEvent& event	= m_events.getBottom();
 			event.type			= type;
@@ -33,7 +33,7 @@ namespace tiki
 		return event;
 	}
 
-	uintreg WindowEventBuffer::getEventCount() const
+	uintsize WindowEventBuffer::getEventCount() const
 	{
 		return m_events.getCount();
 	}

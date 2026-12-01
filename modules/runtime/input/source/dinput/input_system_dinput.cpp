@@ -3,7 +3,7 @@
 #include "tiki/base/functions.hpp"
 #include "tiki/base/memory.hpp"
 #include "tiki/base/platform.hpp"
-#include "tiki/framework/main_window.hpp"
+#include "tiki/window/window.hpp"
 
 #define DIRECTINPUT_VERSION 0x0800
 #include <dinput.h>
@@ -365,11 +365,11 @@ namespace tiki
 
 	bool input::initializeWindow( InputSystemPlatformData& platformData, InputSystem* pInputSystem )
 	{
-		MainWindowUserData* pUserData = (MainWindowUserData*)GetWindowLongPtr( (HWND)platformData.windowHandle, GWLP_USERDATA );
+		WindowUserData* pUserData = (WindowUserData*)GetWindowLongPtr( (HWND)platformData.windowHandle, GWLP_USERDATA );
 		if( pUserData != nullptr )
 		{
-			pUserData->apUserData[ MainWindowMesageHandler_InputSystem ]		= pInputSystem;
-			pUserData->apHandlerFunction[ MainWindowMesageHandler_InputSystem ]	= input::handleWindowMessage;
+			pUserData->apUserData[ WindowMessageHandler_InputSystem ]		= pInputSystem;
+			pUserData->apHandlerFunction[ WindowMessageHandler_InputSystem ]	= input::handleWindowMessage;
 
 			return true;
 		}
@@ -503,11 +503,11 @@ namespace tiki
 			m_platformData.pInputDevice = nullptr;
 		}
 
-		MainWindowUserData* pUserData = (MainWindowUserData*)GetWindowLongPtr( (HWND)m_platformData.windowHandle, GWLP_USERDATA );
+		WindowUserData* pUserData = (WindowUserData*)GetWindowLongPtr( (HWND)m_platformData.windowHandle, GWLP_USERDATA );
 		if( pUserData != nullptr )
 		{
-			pUserData->apUserData[ MainWindowMesageHandler_InputSystem ]		= nullptr;
-			pUserData->apHandlerFunction[ MainWindowMesageHandler_InputSystem ]	= nullptr;
+			pUserData->apUserData[ WindowMessageHandler_InputSystem ]		= nullptr;
+			pUserData->apHandlerFunction[ WindowMessageHandler_InputSystem ]	= nullptr;
 		}
 	}
 

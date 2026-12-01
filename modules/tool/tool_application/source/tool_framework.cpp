@@ -76,7 +76,7 @@ namespace tiki
 		return result;
 	}
 
-	MainWindow& tool::getMainWindow()
+	Window& tool::getMainWindow()
 	{
 		return getTool().getMainWindow();
 	}

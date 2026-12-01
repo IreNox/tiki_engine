@@ -8,7 +8,7 @@ namespace tiki
 	class GraphicsSystem;
 	class ImmediateRenderer;
 	class InputSystem;
-	class MainWindow;
+	class Window;
 	class ResourceManager;
 	class TextureData;
 	class Timer;
@@ -20,7 +20,7 @@ namespace tiki
 		bool							loadImage( TextureData& target, ConstMemoryBlock imageData );
 		bool							loadImageFromFile( TextureData& target, const Path& filename );
 
-		MainWindow&						getMainWindow();
+		Window&						getMainWindow();
 		GraphicsSystem&					getGraphicsSystem();
 		ResourceManager&				getResourceManager();
 		InputSystem&					getInputSystem();

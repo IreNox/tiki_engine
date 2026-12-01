@@ -4,7 +4,7 @@
 #include "tiki/base/memory.hpp"
 #include "tiki/base/timer.hpp"
 #include "tiki/input/input_event.hpp"
-#include "tiki/runtime_shared/window_event.hpp"
+#include "tiki/window/window_event.hpp"
 
 namespace tiki
 {

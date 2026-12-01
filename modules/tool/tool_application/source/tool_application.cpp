@@ -7,7 +7,7 @@
 #include "tiki/graphics/shader_set.hpp"
 #include "tiki/input/input_event.hpp"
 #include "tiki/math/axis_aligned_rectangle.hpp"
-#include "tiki/runtime_shared/window_event.hpp"
+#include "tiki/window/window_event.hpp"
 
 #include <imgui.h>
 

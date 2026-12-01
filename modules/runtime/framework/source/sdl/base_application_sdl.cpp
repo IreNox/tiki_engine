@@ -1,9 +1,9 @@
 
-#include "tiki/framework/baseapplication.hpp"
+#include "tiki/framework/base_application.hpp"
 
 #include "tiki/base/assert.hpp"
-#include "tiki/framework/mainwindow.hpp"
-#include "tiki/input/inputsystem.hpp"
+#include "tiki/window/window_system.hpp"
+#include "tiki/input/input_system.hpp"
 
 #include "SDL.h"
 
@@ -30,7 +30,7 @@ namespace tiki
 		SDL_Event sdlEvent;
 		while ( SDL_PollEvent( &sdlEvent ) )
 		{
-			MainWindowPlatform::processEvent( getMainWindow(), sdlEvent );
+			getWindowSystem().processEvent( sdlEvent );
 			InputSystemPlatform::processEvent( getInputSystem(), sdlEvent );
 		}
 	}

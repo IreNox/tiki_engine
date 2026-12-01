@@ -20,3 +20,5 @@ module:add_dependency( "runtime/input" );
 module:add_dependency( "runtime/runtime_shared" );
 module:add_dependency( "runtime/debug_renderer" );
 module:add_dependency( "tool/tool_xml" );
+
+module:add_dependency( "runtime/window" );
