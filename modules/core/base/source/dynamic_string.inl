@@ -13,7 +13,7 @@ namespace tiki
 		m_stringSize	= 0u;
 	}
 
-	TIKI_FORCE_INLINE DynamicString::DynamicString( uintreg length )
+	TIKI_FORCE_INLINE DynamicString::DynamicString( uintsize length )
 	{
 		m_pData = nullptr;
 
@@ -61,16 +61,16 @@ namespace tiki
 
 	TIKI_FORCE_INLINE void DynamicString::split( Array< DynamicString >& output, const DynamicString& seperator ) const
 	{
-		const uintreg count = countSubstring( seperator );
+		const uintsize count = countSubstring( seperator );
 
 		SizedArray< DynamicString > list;
 		list.create( count + 1u );
 
-		uintreg i = 0;
-		uintreg lastIndex = 0;
+		uintsize i = 0;
+		uintsize lastIndex = 0;
 		while( i < count )
 		{
-			const uintreg index = indexOf( seperator, lastIndex + seperator.m_stringSize );
+			const uintsize index = indexOf( seperator, lastIndex + seperator.m_stringSize );
 
 			list.push(
 				subString( lastIndex, sint( index - lastIndex ) )
@@ -95,7 +95,7 @@ namespace tiki
 	{
 		DynamicString str = *this;
 
-		uintreg i = 0;
+		uintsize i = 0;
 		while( i < m_stringSize )
 		{
 			if( str[ i ] == oldValue )
@@ -111,8 +111,8 @@ namespace tiki
 
 	TIKI_FORCE_INLINE DynamicString DynamicString::replace( const DynamicString& oldValue, const DynamicString& newValue ) const
 	{
-		const uintreg count = countSubstring( oldValue );
-		const uintreg length = m_stringSize - (count * oldValue.m_stringSize) + (count * newValue.m_stringSize);
+		const uintsize count = countSubstring( oldValue );
+		const uintsize length = m_stringSize - (count * oldValue.m_stringSize) + (count * newValue.m_stringSize);
 
 		if( count == 0 )
 		{
@@ -121,13 +121,13 @@ namespace tiki
 
 		DynamicString str( length );
 
-		uintreg i = 0;
-		uintreg offsetOld = 0;
-		uintreg offsetNew = 0;
+		uintsize i = 0;
+		uintsize offsetOld = 0;
+		uintsize offsetNew = 0;
 		while( i < count )
 		{
-			const uintreg index		= indexOf( oldValue, offsetOld );
-			const uintreg oldDifferent	= index - offsetOld;
+			const uintsize index		= indexOf( oldValue, offsetOld );
+			const uintsize oldDifferent	= index - offsetOld;
 
 			memory::copy( str.m_pData + offsetNew, m_pData + offsetOld, index - offsetOld );
 			offsetOld += oldDifferent;
@@ -146,7 +146,7 @@ namespace tiki
 		return str;
 	}
 
-	TIKI_FORCE_INLINE DynamicString DynamicString::subString( uintreg startIndex, sint length /*= -1*/ ) const
+	TIKI_FORCE_INLINE DynamicString DynamicString::subString( uintsize startIndex, sint length /*= -1*/ ) const
 	{
 		if( length == -1 || startIndex + length > m_stringSize )
 		{
@@ -177,8 +177,8 @@ namespace tiki
 			return *this;
 		}
 
-		uintreg start = 0u;
-		uintreg length = m_stringSize;
+		uintsize start = 0u;
+		uintsize length = m_stringSize;
 		while( ascii::isWhitespace( m_pData[ start ] ) )
 		{
 			start++;
@@ -193,18 +193,18 @@ namespace tiki
 		return subString( start, length );
 	}
 
-	TIKI_FORCE_INLINE uintreg DynamicString::countSubstring( const DynamicString& str, AsciiCompareType matchType /*= AsciiCompareType::CaseSensitive*/ ) const
+	TIKI_FORCE_INLINE uintsize DynamicString::countSubstring( const DynamicString& str, AsciiCompareType matchType /*= AsciiCompareType::CaseSensitive*/ ) const
 	{
 		if( str.m_stringSize > m_stringSize )
 		{
 			return 0u;
 		}
 
-		uintreg i = 0;
-		uintreg c = 0;
+		uintsize i = 0;
+		uintsize c = 0;
 		while( i < m_stringSize )
 		{
-			uintreg b = 0;
+			uintsize b = 0;
 			bool found = true;
 			while( b < str.m_stringSize )
 			{
@@ -230,7 +230,7 @@ namespace tiki
 		return c;
 	}
 
-	TIKI_FORCE_INLINE DynamicString DynamicString::insert( const DynamicString& str, uintreg index ) const
+	TIKI_FORCE_INLINE DynamicString DynamicString::insert( const DynamicString& str, uintsize index ) const
 	{
 		DynamicString oStr = DynamicString( m_stringSize + str.m_stringSize );
 
@@ -242,7 +242,7 @@ namespace tiki
 		return oStr;
 	}
 
-	TIKI_FORCE_INLINE DynamicString DynamicString::remove( uintreg startIndex, uintreg length ) const
+	TIKI_FORCE_INLINE DynamicString DynamicString::remove( uintsize startIndex, uintsize length ) const
 	{
 		DynamicString str = DynamicString( m_stringSize - length );
 
@@ -257,7 +257,7 @@ namespace tiki
 	{
 		DynamicString str = *this;
 
-		for( uintreg i = 0u; i < m_stringSize; ++i )
+		for( uintsize i = 0u; i < m_stringSize; ++i )
 		{
 			if( !ascii::isCapital( str[ i ] ) )
 			{
@@ -274,7 +274,7 @@ namespace tiki
 	{
 		DynamicString str = *this;
 
-		for( uintreg i = 0u; i < m_stringSize; ++i )
+		for( uintsize i = 0u; i < m_stringSize; ++i )
 		{
 			if( !ascii::isMinuscule( str[ i ] ) )
 			{
@@ -287,11 +287,11 @@ namespace tiki
 		return str;
 	}
 
-	TIKI_FORCE_INLINE int DynamicString::indexOf( char c, uintreg index /*= 0u*/ ) const
+	TIKI_FORCE_INLINE int DynamicString::indexOf( char c, uintsize index /*= 0u*/ ) const
 	{
 		TIKI_ASSERT( index < m_stringSize || m_stringSize == 0u );
 
-		uintreg i = index;
+		uintsize i = index;
 		while( i < m_stringSize )
 		{
 			if( m_pData[ i ] == c )
@@ -304,19 +304,19 @@ namespace tiki
 		return -1;
 	}
 
-	TIKI_FORCE_INLINE int DynamicString::indexOf( const DynamicString& str, uintreg index /*= 0u*/, AsciiCompareType matchType /*= AsciiCompareType::CaseSensitive*/ ) const
+	TIKI_FORCE_INLINE int DynamicString::indexOf( const DynamicString& str, uintsize index /*= 0u*/, AsciiCompareType matchType /*= AsciiCompareType::CaseSensitive*/ ) const
 	{
 		if( str.m_stringSize > m_stringSize )
 		{
 			return -1;
 		}
 
-		uintreg i = index;
-		uintreg c = m_stringSize - str.m_stringSize;
+		uintsize i = index;
+		uintsize c = m_stringSize - str.m_stringSize;
 
 		do
 		{
-			uintreg b = 0;
+			uintsize b = 0;
 			bool found = true;
 			while( b < str.m_stringSize )
 			{
@@ -340,7 +340,7 @@ namespace tiki
 		return -1;
 	}
 
-	TIKI_FORCE_INLINE int DynamicString::lastIndexOf( char c, uintreg index /*= 0xffffffffu*/ ) const
+	TIKI_FORCE_INLINE int DynamicString::lastIndexOf( char c, uintsize index /*= 0xffffffffu*/ ) const
 	{
 		index = TIKI_MIN( index, m_stringSize - 1u );
 		while( index < m_stringSize )
@@ -356,12 +356,12 @@ namespace tiki
 		return -1;
 	}
 
-	TIKI_FORCE_INLINE int DynamicString::lastIndexOf( const DynamicString& str, uintreg index /*= 0xffffffffu*/, AsciiCompareType matchType /*= AsciiCompareType::CaseSensitive*/ ) const
+	TIKI_FORCE_INLINE int DynamicString::lastIndexOf( const DynamicString& str, uintsize index /*= 0xffffffffu*/, AsciiCompareType matchType /*= AsciiCompareType::CaseSensitive*/ ) const
 	{
 		index = TIKI_MIN( index, m_stringSize - 1u );
 		while( index < m_stringSize )
 		{
-			uintreg b = 0;
+			uintsize b = 0;
 			bool found = true;
 			while( b < str.m_stringSize )
 			{
@@ -409,7 +409,7 @@ namespace tiki
 			return false;
 		}
 
-		uintreg i = 0;
+		uintsize i = 0;
 		while( i < str.m_stringSize )
 		{
 			if( !ascii::isCharacterEqual( m_pData[ i ], str.m_pData[ i ], matchType ) )
@@ -436,8 +436,8 @@ namespace tiki
 			return false;
 		}
 
-		uintreg b = 0;
-		uintreg i = m_stringSize - str.m_stringSize;
+		uintsize b = 0;
+		uintsize i = m_stringSize - str.m_stringSize;
 		while( i < m_stringSize )
 		{
 			if( !ascii::isCharacterEqual( m_pData[ i ], str.m_pData[ b ], matchType ) )
@@ -456,13 +456,13 @@ namespace tiki
 		return m_pData;
 	}
 
-	TIKI_FORCE_INLINE char DynamicString::operator[]( uintreg index ) const
+	TIKI_FORCE_INLINE char DynamicString::operator[]( uintsize index ) const
 	{
 		TIKI_ASSERT( index < m_stringSize );
 		return m_pData[ index ];
 	}
 
-	TIKI_FORCE_INLINE char& DynamicString::operator[]( uintreg index )
+	TIKI_FORCE_INLINE char& DynamicString::operator[]( uintsize index )
 	{
 		TIKI_ASSERT( index < m_stringSize );
 		return m_pData[ index ];
@@ -475,7 +475,7 @@ namespace tiki
 			return false;
 		}
 
-		uintreg i = 0;
+		uintsize i = 0;
 		while( i < m_stringSize )
 		{
 			if( m_pData[ i ] != rhs.m_pData[ i ] )
@@ -508,7 +508,7 @@ namespace tiki
 
 	TIKI_FORCE_INLINE DynamicString DynamicString::operator+( const DynamicString& rhs ) const
 	{
-		uintreg length = m_stringSize + rhs.m_stringSize;
+		uintsize length = m_stringSize + rhs.m_stringSize;
 		DynamicString str = DynamicString( length );
 
 		memory::copy( str.m_pData, m_pData, m_stringSize );
@@ -520,8 +520,8 @@ namespace tiki
 
 	TIKI_FORCE_INLINE DynamicString& DynamicString::operator+=( const DynamicString& rhs )
 	{
-		const uintreg sl = m_stringSize;
-		const uintreg length = m_stringSize + rhs.m_stringSize;
+		const uintsize sl = m_stringSize;
+		const uintsize length = m_stringSize + rhs.m_stringSize;
 
 		if( m_dataSize <= length )
 		{
@@ -550,8 +550,8 @@ namespace tiki
 
 	TIKI_FORCE_INLINE bool DynamicString::operator>( const DynamicString& rhs ) const
 	{
-		uintreg i = 0;
-		uintreg c = (m_stringSize < rhs.m_stringSize ? m_stringSize : rhs.m_stringSize);
+		uintsize i = 0;
+		uintsize c = (m_stringSize < rhs.m_stringSize ? m_stringSize : rhs.m_stringSize);
 		while( i < c && m_pData[ i ] == rhs.m_pData[ i ] )
 		{
 			i++;
@@ -567,8 +567,8 @@ namespace tiki
 
 	TIKI_FORCE_INLINE bool DynamicString::operator<( const DynamicString& rhs ) const
 	{
-		uintreg i = 0;
-		uintreg c = (m_stringSize < rhs.m_stringSize ? m_stringSize : rhs.m_stringSize);
+		uintsize i = 0;
+		uintsize c = (m_stringSize < rhs.m_stringSize ? m_stringSize : rhs.m_stringSize);
 		while( i < c && m_pData[ i ] == rhs.m_pData[ i ] )
 		{
 			i++;
@@ -613,11 +613,11 @@ namespace tiki
 		}
 		else
 		{
-			uintreg stringSize = getStringSize( pString );
-			stringSize = TIKI_MIN( stringSize, (uintreg)length );
-			TIKI_ASSERT( length == -1 || stringSize <= (uintreg)length );
+			uintsize stringSize = getStringSize( pString );
+			stringSize = TIKI_MIN( stringSize, (uintsize)length );
+			TIKI_ASSERT( length == -1 || stringSize <= (uintsize)length );
 
-			const uintreg dataSize = (length == -1 ? stringSize : (uintreg)length);
+			const uintsize dataSize = (length == -1 ? stringSize : (uintsize)length);
 
 			allocateData( dataSize );
 			memory::copy( m_pData, pString, dataSize );
@@ -635,9 +635,9 @@ namespace tiki
 		m_stringSize	= 0u;
 	}
 
-	TIKI_FORCE_INLINE uintreg DynamicString::calculateLength( uintreg neededLength ) const
+	TIKI_FORCE_INLINE uintsize DynamicString::calculateLength( uintsize neededLength ) const
 	{
-		const uintreg nextSize = getNextPowerOfTwo( neededLength + 1u );
+		const uintsize nextSize = getNextPowerOfTwo( neededLength + 1u );
 		TIKI_ASSERT( nextSize > neededLength );
 		return nextSize;
 	}

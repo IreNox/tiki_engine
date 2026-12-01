@@ -16,22 +16,19 @@ module:add_dependency( "runtime/animation" );
 
 module:add_dependency( "graphics_shader" );
 
-if graphics_api == GraphicsApis.D3D11 then
+if tiki.graphics_api == GraphicsApis.D3D11 then
 	module:add_files( "source/win_d3d11/*.*" );
-	
-	module:add_library_file( "d3d10" );
+
 	module:add_library_file( "d3d11" );
-elseif graphics_api == GraphicsApis.D3D12 then
+	module:add_library_file( "dxguid" );
+elseif tiki.graphics_api == GraphicsApis.D3D12 then
 	module:add_files( "source/win_d3d12/*.*" );
-	
+
 	module:add_library_file( "d3d12" );
 	module:add_library_file( "dxgi" );
-	
+
 	module:add_dependency( "d3dx12" );
---elseif graphics_api == GraphicsApis.Vulkan then
-	--module:add_files( "source/global_bgfx/*.*" );
-	
-	--module:add_dependency( "third_party/bfgx" );
+--elseif tiki.graphics_api == GraphicsApis.Vulkan then
 else
 	throw( "Graphics API not implemented" );
 end

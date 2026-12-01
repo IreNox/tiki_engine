@@ -30,7 +30,7 @@ namespace tiki
 
 	private:
 
-		uintreg		m_refCount;
+		uintsize		m_refCount;
 		crc32		m_hashValue;
 	};
 }

@@ -46,11 +46,11 @@ namespace tiki
 
 	private:
 
-		static constexpr uintreg	MaxPathLength		= TIKI_MAX_PATH;
-		static constexpr uintreg	MaxPrefixLength		= 16u;
-		static constexpr uintreg	MaxDirectoryLength	= TIKI_MAX_PATH;
-		static constexpr uintreg	MaxFileNameLength	= TIKI_MAX_PATH / 2;
-		static constexpr uintreg	MaxExtensionLength	= TIKI_MAX_PATH / 4;
+		static constexpr uintsize	MaxPathLength		= TIKI_MAX_PATH;
+		static constexpr uintsize	MaxPrefixLength		= 16u;
+		static constexpr uintsize	MaxDirectoryLength	= TIKI_MAX_PATH;
+		static constexpr uintsize	MaxFileNameLength	= TIKI_MAX_PATH / 2;
+		static constexpr uintsize	MaxExtensionLength	= TIKI_MAX_PATH / 4;
 
 		enum class BufferState
 		{

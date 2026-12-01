@@ -34,12 +34,12 @@ namespace tiki
 		virtual const GenericDataType*	getParentType() const TIKI_OVERRIDE_FINAL;
 		const GenericDataType*			getElementType() const;
 
-		uintreg							getCount() const { return m_elements.getCount(); }
+		uintsize							getCount() const { return m_elements.getCount(); }
 
 		GenericDataValue*				addElement( bool createContainer );
-		GenericDataValue*				getElement( uintreg index );
-		const GenericDataValue*			getElement( uintreg index ) const;
-		bool							removeElement( uintreg index );
+		GenericDataValue*				getElement( uintsize index );
+		const GenericDataValue*			getElement( uintsize index ) const;
+		bool							removeElement( uintsize index );
 
 #if TIKI_ENABLED( TIKI_GENERIC_DATA_CONVERTER )
 		bool							writeToResource( ReferenceKey& dataKey, ResourceWriter& writer ) const;
@@ -53,8 +53,8 @@ namespace tiki
 		virtual const char*				getNodeName() const TIKI_OVERRIDE_FINAL;
 
 		virtual GenericDataValue*		addElementValue( const XmlElement* pNode ) TIKI_OVERRIDE_FINAL;
-		virtual GenericDataValue*		getElementValue( uintreg index ) TIKI_OVERRIDE_FINAL;
-		virtual uintreg					getElementCount() TIKI_OVERRIDE_FINAL;
+		virtual GenericDataValue*		getElementValue( uintsize index ) TIKI_OVERRIDE_FINAL;
+		virtual uintsize					getElementCount() TIKI_OVERRIDE_FINAL;
 
 	private:
 

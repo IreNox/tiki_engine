@@ -109,7 +109,7 @@ namespace tiki
 				"CREATE TABLE traces (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE, asset_id INTEGER NOT NULL, level INTEGER, message TEXT);"
 			};
 
-			for( uintreg i = 0u; i < TIKI_COUNT( pCreateTableSql ); ++i )
+			for( uintsize i = 0u; i < TIKI_COUNT( pCreateTableSql ); ++i )
 			{
 				if( !m_dataBase.executeCommand( pCreateTableSql[ i ] ) )
 				{
@@ -153,7 +153,7 @@ namespace tiki
 		ConversionContext context;
 		context.pProject = m_pProject;
 
-		for( uintreg i = 0u; i < TIKI_COUNT( apConverters ); ++i )
+		for( uintsize i = 0u; i < TIKI_COUNT( apConverters ); ++i )
 		{
 			ConverterBase* pConverter = apConverters[ i ];
 
@@ -197,7 +197,7 @@ namespace tiki
 			&m_textureConverter
 		};
 
-		for( uintreg i = 0u; i < TIKI_COUNT( apConverters ); ++i )
+		for( uintsize i = 0u; i < TIKI_COUNT( apConverters ); ++i )
 		{
 			ConverterBase* pConverter = apConverters[ i ];
 
@@ -302,7 +302,7 @@ namespace tiki
 			return false;
 		}
 
-		for( uintreg i = 0u; i < tasks.getCount(); ++i )
+		for( uintsize i = 0u; i < tasks.getCount(); ++i )
 		{
 			ConversionTask& task = tasks[ i ];
 			task.taskId = m_taskSystem.queueTask( taskConvertFile, &task );
@@ -425,7 +425,7 @@ namespace tiki
 		{
 			MutexStackLock lock( m_queuedFilesMutex );
 
-			for( uintreg i = 0u; i < m_queuedFiles.getCount(); ++i )
+			for( uintsize i = 0u; i < m_queuedFiles.getCount(); ++i )
 			{
 				const Path& file = m_queuedFiles[ i ];
 
@@ -442,7 +442,7 @@ namespace tiki
 		if( filesFromDependencies.getCount() > 0u )
 		{
 			DynamicString whereFileName;
-			for( uintreg i = 0u; i < filesFromDependencies.getCount(); ++i )
+			for( uintsize i = 0u; i < filesFromDependencies.getCount(); ++i )
 			{
 				const Path& filePath = filesFromDependencies[ i ];
 
@@ -475,7 +475,7 @@ namespace tiki
 					asset.assetId	= TIKI_SIZE_T_MAX;
 
 					bool found = false;
-					for( uintreg i = 0u; i < assetsToBuild.getCount(); ++i )
+					for( uintsize i = 0u; i < assetsToBuild.getCount(); ++i )
 					{
 						if( assetsToBuild[ i ].assetName == asset.assetName )
 						{
@@ -542,7 +542,7 @@ namespace tiki
 		List< ConversionTask > tempTasks;
 
 		bool result = true;
-		for( uintreg assetIndex = 0u; assetIndex < assetsToBuild.getCount(); ++assetIndex )
+		for( uintsize assetIndex = 0u; assetIndex < assetsToBuild.getCount(); ++assetIndex )
 		{
 			const ConversionAsset& asset = assetsToBuild[ assetIndex ];
 			const crc32 typeCrc = crcString( asset.type );
@@ -592,7 +592,7 @@ namespace tiki
 			return false;
 		}
 
-		for( uintreg i = 0u; i < tempTasks.getCount(); ++i )
+		for( uintsize i = 0u; i < tempTasks.getCount(); ++i )
 		{
 			ConversionTask& task = tempTasks[ i ];
 
@@ -616,7 +616,7 @@ namespace tiki
 
 		DynamicString whereFileName;
 		Map< DynamicString, ConversionTask* > tasksByFileName;
-		for( uintreg i = 0u; i < tasks.getCount(); ++i )
+		for( uintsize i = 0u; i < tasks.getCount(); ++i )
 		{
 			ConversionTask& task = tasks[ i ];
 			const DynamicString fileName = task.asset.inputFilePath.getFilenameWithExtension();
@@ -665,7 +665,7 @@ namespace tiki
 				}
 			}
 
-			for( uintreg i = 0u; i < tasks.getCount(); ++i )
+			for( uintsize i = 0u; i < tasks.getCount(); ++i )
 			{
 				ConversionTask& task = tasks[ i ];
 				if( task.asset.assetId != TIKI_SIZE_T_MAX )
@@ -707,7 +707,7 @@ namespace tiki
 		}
 
 		DynamicString insertInputFiles;
-		for( uintreg taskIndex = 0u; taskIndex < tasks.getCount(); ++taskIndex )
+		for( uintsize taskIndex = 0u; taskIndex < tasks.getCount(); ++taskIndex )
 		{
 			ConversionTask& task = tasks[ taskIndex ];
 
@@ -743,8 +743,8 @@ namespace tiki
 		}
 
 		DynamicString whereAssetId;
-		Map< uintreg, ConversionTask* > tasksByAssetId;
-		for( uintreg i = 0u; i < tasks.getCount(); ++i )
+		Map< uintsize, ConversionTask* > tasksByAssetId;
+		for( uintsize i = 0u; i < tasks.getCount(); ++i )
 		{
 			ConversionTask& task = tasks[ i ];
 
@@ -772,7 +772,7 @@ namespace tiki
 
 				while( query.nextRow() )
 				{
-					const uintreg assetId = query.getIntegerField( "asset_id" );
+					const uintsize assetId = query.getIntegerField( "asset_id" );
 
 					ConversionTask* pTask = nullptr;
 					if( !tasksByAssetId.findValue( &pTask, assetId ) || pTask == nullptr )
@@ -805,7 +805,7 @@ namespace tiki
 
 				while( query.nextRow() )
 				{
-					const uintreg assetId = query.getIntegerField( "asset_id" );
+					const uintsize assetId = query.getIntegerField( "asset_id" );
 
 					ConversionTask* pTask = nullptr;
 					if( !tasksByAssetId.findValue( &pTask, assetId ) || pTask == nullptr )
@@ -879,14 +879,14 @@ namespace tiki
 		DynamicString outputFileValues;
 
 		bool hasGlobalError = false;
-		for( uintreg taskIndex = 0u; taskIndex < tasks.getCount(); ++taskIndex )
+		for( uintsize taskIndex = 0u; taskIndex < tasks.getCount(); ++taskIndex )
 		{
 			const ConversionTask& task = tasks[ taskIndex ];
 
 			// dependencies
 			{
 				const List< ConversionResult::Dependency >& dependencies = task.result.getDependencies();
-				for( uintreg i = 0u; i < dependencies.getCount(); ++i )
+				for( uintsize i = 0u; i < dependencies.getCount(); ++i )
 				{
 					const ConversionResult::Dependency& dependency = dependencies[ i ];
 
@@ -909,7 +909,7 @@ namespace tiki
 			bool hasError = false;
 			{
 				const List< ConversionResult::TraceInfo >& traceInfos = task.result.getTraceInfos();
-				for( uintreg i = 0u; i < traceInfos.getCount(); ++i )
+				for( uintsize i = 0u; i < traceInfos.getCount(); ++i )
 				{
 					const ConversionResult::TraceInfo& traceInfo = traceInfos[ i ];
 
@@ -941,7 +941,7 @@ namespace tiki
 			// output files
 			{
 				const List< Path >& outputFiles = task.result.getOutputFiles();
-				for( uintreg i = 0u; i < outputFiles.getCount(); ++i )
+				for( uintsize i = 0u; i < outputFiles.getCount(); ++i )
 				{
 					const Path& outputFilePath = outputFiles[ i ];
 
@@ -1103,7 +1103,7 @@ namespace tiki
 				MutexStackLock lock( m_queuedFilesMutex );
 
 				bool found = false;
-				for( uintreg i = 0u; i < m_queuedFiles.getCount(); ++i )
+				for( uintsize i = 0u; i < m_queuedFiles.getCount(); ++i )
 				{
 					found |= (m_queuedFiles[ i ] == fileEvent.filePath);
 				}

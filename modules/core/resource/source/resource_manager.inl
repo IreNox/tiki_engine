@@ -6,7 +6,7 @@
 namespace tiki
 {
 	template<typename T>
-	TIKI_INLINE const T* ResourceManager::loadResource( const char* pFileName )
+	inline const T* ResourceManager::loadResource( const char* pFileName )
 	{
 		const Resource* pResource = loadGenericResource( pFileName, T::getResourceType(), crcString( pFileName ) );
 		TIKI_ASSERT( pResource == nullptr || pResource->getType() == T::getResourceType() );

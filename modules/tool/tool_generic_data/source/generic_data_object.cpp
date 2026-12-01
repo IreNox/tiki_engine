@@ -50,7 +50,7 @@ namespace tiki
 		}
 
 		const List< GenericDataStructField >& structFields = pType->getFields();
-		for( uintreg i = 0u; i < m_fields.getCount(); ++i )
+		for( uintsize i = 0u; i < m_fields.getCount(); ++i )
 		{
 			ObjectField& field = m_fields[ i ];
 			const GenericDataStructField& structField = structFields[ i ];
@@ -80,7 +80,7 @@ namespace tiki
 		}
 
 		const List< GenericDataStructField >& structFields = m_pType->getFields();
-		for( uintreg i = 0u; i < m_fields.getCount(); ++i )
+		for( uintsize i = 0u; i < m_fields.getCount(); ++i )
 		{
 			ObjectField& field = m_fields[ i ];
 			const ObjectField& sourceField = pCopyFrom->m_fields[ i ];
@@ -105,7 +105,7 @@ namespace tiki
 
 	void GenericDataObject::dispose()
 	{
-		for (uintreg i = 0u; i < m_fields.getCount(); ++i)
+		for (uintsize i = 0u; i < m_fields.getCount(); ++i)
 		{
 			ObjectField& field = m_fields[ i ];
 			if( field.pValue != nullptr )
@@ -126,17 +126,17 @@ namespace tiki
 	//	return m_fields.hasKey( name );
 	//}
 
-	const DynamicString& GenericDataObject::getFieldName( uintreg index ) const
+	const DynamicString& GenericDataObject::getFieldName( uintsize index ) const
 	{
 		return m_fields[ index ].name;
 	}
 
-	const GenericDataType* GenericDataObject::getFieldType( uintreg index ) const
+	const GenericDataType* GenericDataObject::getFieldType( uintsize index ) const
 	{
 		return m_fields[ index ].pType;
 	}
 
-	GenericDataValue* GenericDataObject::getFieldValue( uintreg index, bool createMissing )
+	GenericDataValue* GenericDataObject::getFieldValue( uintsize index, bool createMissing )
 	{
 		if( m_fields[ index ].pValue != nullptr )
 		{
@@ -153,15 +153,15 @@ namespace tiki
 		return nullptr;
 	}
 
-	const GenericDataValue* GenericDataObject::getFieldValue( uintreg index ) const
+	const GenericDataValue* GenericDataObject::getFieldValue( uintsize index ) const
 	{
 		return m_fields[ index ].pValue;
 	}
 
 	GenericDataValue* GenericDataObject::getFieldValue( const DynamicString& name, bool createMissing )
 	{
-		const uintreg index = m_pType->getFieldIndexByName( name );
-		if( index == (uintreg)-1 )
+		const uintsize index = m_pType->getFieldIndexByName( name );
+		if( index == (uintsize)-1 )
 		{
 			return nullptr;
 		}
@@ -171,8 +171,8 @@ namespace tiki
 
 	const GenericDataValue* GenericDataObject::getFieldValue( const DynamicString& name ) const
 	{
-		const uintreg index = m_pType->getFieldIndexByName( name );
-		if( index == (uintreg)-1 )
+		const uintsize index = m_pType->getFieldIndexByName( name );
+		if( index == (uintsize)-1 )
 		{
 			return nullptr;
 		}
@@ -180,7 +180,7 @@ namespace tiki
 		return getFieldValue( index );
 	}
 
-	bool GenericDataObject::setFieldValue( uintreg index, GenericDataValue* pValue )
+	bool GenericDataObject::setFieldValue( uintsize index, GenericDataValue* pValue )
 	{
 		ObjectField& field = m_fields[ index ];
 		if( pValue != nullptr && field.pType != pValue->getType() )
@@ -197,20 +197,20 @@ namespace tiki
 		return true;
 	}
 
-	GenericDataLevelValue GenericDataObject::getFieldLevelValue( uintreg index )
+	GenericDataLevelValue GenericDataObject::getFieldLevelValue( uintsize index )
 	{
 		return getFieldLevelValueInternal( index, true );
 	}
 
-	GenericDataLevelValue GenericDataObject::getFieldLevelValue( uintreg index ) const
+	GenericDataLevelValue GenericDataObject::getFieldLevelValue( uintsize index ) const
 	{
 		return getFieldLevelValueInternal( index, true );
 	}
 
 	GenericDataLevelValue GenericDataObject::getFieldLevelValue( const DynamicString& name )
 	{
-		const uintreg index = m_pType->getFieldIndexByName( name );
-		if( index == (uintreg)-1 )
+		const uintsize index = m_pType->getFieldIndexByName( name );
+		if( index == (uintsize)-1 )
 		{
 			return { GenericDataValueLevel::Invalid, nullptr, nullptr };
 		}
@@ -220,8 +220,8 @@ namespace tiki
 
 	GenericDataLevelValue GenericDataObject::getFieldLevelValue( const DynamicString& name ) const
 	{
-		const uintreg index = m_pType->getFieldIndexByName( name );
-		if( index == (uintreg)-1 )
+		const uintsize index = m_pType->getFieldIndexByName( name );
+		if( index == (uintsize)-1 )
 		{
 			return {GenericDataValueLevel::Invalid, nullptr, nullptr};
 		}
@@ -229,7 +229,7 @@ namespace tiki
 		return getFieldLevelValueInternal( index, true );
 	}
 
-	GenericDataLevelValue GenericDataObject::getFieldLevelValueInternal( uintreg index, bool firstLevel )
+	GenericDataLevelValue GenericDataObject::getFieldLevelValueInternal( uintsize index, bool firstLevel )
 	{
 		if( m_fields[ index ].pValue != nullptr )
 		{
@@ -257,7 +257,7 @@ namespace tiki
 		return { GenericDataValueLevel::Invalid, nullptr, nullptr };
 	}
 
-	GenericDataLevelValue GenericDataObject::getFieldLevelValueInternal( uintreg index, bool firstLevel ) const
+	GenericDataLevelValue GenericDataObject::getFieldLevelValueInternal( uintsize index, bool firstLevel ) const
 	{
 		if( m_fields[ index ].pValue != nullptr )
 		{
@@ -285,7 +285,7 @@ namespace tiki
 		return { GenericDataValueLevel::Invalid, nullptr, nullptr };
 	}
 
-	void GenericDataObject::removeField( uintreg index )
+	void GenericDataObject::removeField( uintsize index )
 	{
 		ObjectField& field = m_fields[ index ];
 		if( field.pValue != nullptr )
@@ -297,8 +297,8 @@ namespace tiki
 
 	bool GenericDataObject::removeField( const DynamicString& name )
 	{
-		const uintreg index = m_pType->getFieldIndexByName( name );
-		if( index == (uintreg)-1 )
+		const uintsize index = m_pType->getFieldIndexByName( name );
+		if( index == (uintsize)-1 )
 		{
 			return false;
 		}
@@ -322,7 +322,7 @@ namespace tiki
 
 		bool ok = true;
 		const List< GenericDataStructField >& fields = m_pType->getFields();
-		for (uintreg i = 0u; i < fields.getCount(); ++i)
+		for (uintsize i = 0u; i < fields.getCount(); ++i)
 		{
 			const GenericDataStructField& structField = fields[ i ];
 
@@ -353,7 +353,7 @@ namespace tiki
 
 	bool GenericDataObject::initializeXmlElementForValue( XmlElement* pElement, const GenericDataValue* pValue ) const
 	{
-		for( uintreg i = 0u; i < m_fields.getCount(); ++i )
+		for( uintsize i = 0u; i < m_fields.getCount(); ++i )
 		{
 			const ObjectField& field = m_fields[ i ];
 			if( field.pValue != pValue )
@@ -396,7 +396,7 @@ namespace tiki
 		return getFieldValue( pNameAtt->getValue(), true );
 	}
 
-	GenericDataValue* GenericDataObject::getElementValue( uintreg index )
+	GenericDataValue* GenericDataObject::getElementValue( uintsize index )
 	{
 		if( index >= m_fields.getCount() )
 		{
@@ -406,7 +406,7 @@ namespace tiki
 		return getFieldValue( index, false );
 	}
 
-	uintreg GenericDataObject::getElementCount()
+	uintsize GenericDataObject::getElementCount()
 	{
 		return m_fields.getCount();
 	}

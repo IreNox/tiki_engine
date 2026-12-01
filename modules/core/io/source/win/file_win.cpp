@@ -6,7 +6,7 @@
 
 #include <stdio.h>
 
-#if TIKI_ENABLED( TIKI_BUILD_MSVC )
+#if TIKI_ENABLED( TIKI_COMPILER_MSVC )
 #   include <Windows.h>
 #endif
 
@@ -21,7 +21,7 @@ namespace tiki
 #endif
 	}
 
-#if TIKI_ENABLED( TIKI_BUILD_MSVC )
+#if TIKI_ENABLED( TIKI_COMPILER_MSVC )
 	bool file::exists( const char* pFileName )
 	{
 		const HANDLE fileHandle = CreateFileA( pFileName, 0u, FILE_SHARE_READ, nullptr, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL | FILE_FLAG_BACKUP_SEMANTICS, nullptr );
@@ -77,7 +77,7 @@ namespace tiki
 		}
 
 		const DWORD fileSize = GetFileSize( fileHandle, nullptr );
-		targetContent.create( uintreg( fileSize ) + 1u );
+		targetContent.create( uintsize( fileSize ) + 1u );
 
 		DWORD bytesRead;
 		ReadFile( fileHandle, targetContent.getBegin(), fileSize, &bytesRead, nullptr );
@@ -90,7 +90,7 @@ namespace tiki
 		return true;
 	}
 
-	bool file::readAllBytes( const char* pFileName, Array< uint8 >& buffer, uintreg alignment /* = TIKI_DEFAULT_ALIGNMENT */ )
+	bool file::readAllBytes( const char* pFileName, Array< uint8 >& buffer, uintsize alignment /* = TIKI_DEFAULT_ALIGNMENT */ )
 	{
 		const HANDLE fileHandle = CreateFileA( pFileName, GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING, 0u, nullptr );
 		if( fileHandle == INVALID_HANDLE_VALUE )
@@ -111,7 +111,7 @@ namespace tiki
 		return true;
 	}
 
-	bool file::writeAllBytes( const char* pFileName, const uint8* pData, uintreg dataLength )
+	bool file::writeAllBytes( const char* pFileName, const uint8* pData, uintsize dataLength )
 	{
 		FILE* pFile;
 
@@ -146,7 +146,7 @@ namespace tiki
 		return 0u;
 	}
 
-#elif TIKI_ENABLED( TIKI_BUILD_GCC ) || TIKI_ENABLED( TIKI_BUILD_CLANG )
+#elif TIKI_ENABLED( TIKI_COMPILER_GCC ) || TIKI_ENABLED( TIKI_COMPILER_CLANG )
 
 	bool file::exists( const char* pFileName )
 	{
@@ -182,13 +182,13 @@ namespace tiki
 		fseek( pFile, 0, SEEK_SET );
 
 		targetContent.create( len.__pos );
-		fread( const_cast< char* >( targetContent.getBegin() ), (uintreg)len.__pos, 1u, pFile );
+		fread( const_cast< char* >( targetContent.getBegin() ), (uintsize)len.__pos, 1u, pFile );
 		fclose( pFile );
 
 		return true;
 	}
 
-	bool file::readAllBytes( const char* pFileName, Array< uint8 >& buffer, uintreg alignment /* = TIKI_DEFAULT_ALIGNMENT */ )
+	bool file::readAllBytes( const char* pFileName, Array< uint8 >& buffer, uintsize alignment /* = TIKI_DEFAULT_ALIGNMENT */ )
 	{
 		FILE* pFile = fopen( getPlatformFilename( pFileName ).cStr(), "rb" );
 		if ( pFile == nullptr )
@@ -201,14 +201,14 @@ namespace tiki
 		fgetpos( pFile, &len );
 		fseek( pFile, 0, SEEK_SET );
 
-		buffer.create( (uintreg)len.__pos, alignment );
-		fread( buffer.getBegin(), (uintreg)len.__pos, 1u, pFile );
+		buffer.create( (uintsize)len.__pos, alignment );
+		fread( buffer.getBegin(), (uintsize)len.__pos, 1u, pFile );
 		fclose( pFile );
 
 		return true;
 	}
 
-	bool file::writeAllBytes( const char* pFileName, const uint8* pData, uintreg dataLength )
+	bool file::writeAllBytes( const char* pFileName, const uint8* pData, uintsize dataLength )
 	{
 		FILE* pFile = fopen( getPlatformFilename( pFileName ).cStr(), "wb" );
 		if ( pFile == nullptr )

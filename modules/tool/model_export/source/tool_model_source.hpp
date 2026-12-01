@@ -22,7 +22,7 @@ namespace tiki
 	static void stringSourceToMatrix( Matrix44& target, const Array< DynamicString >& source )
 	{
 		float* pMatrix = &target.x.x;
-		for (uintreg i = 0u; i < 16u; ++i)
+		for (uintsize i = 0u; i < 16u; ++i)
 		{
 			pMatrix[ i ] = string_tools::parseFloat32( source[ i ].cStr() );
 		}
@@ -41,9 +41,9 @@ namespace tiki
 		DynamicString				target;
 		crc32				crcId;
 
-		uintreg				count;
-		uintreg				stride;
-		uintreg				userData;
+		uintsize				count;
+		uintsize				stride;
+		uintsize				userData;
 		VertexSementic		semantic;
 
 		Array< Technique >	techniques;
@@ -56,7 +56,7 @@ namespace tiki
 
 		Array< T >			data;
 
-		bool				create( const XmlReader* pXml, const XmlElement* pNode, ConvertFunc pConvertFunc, uintreg elementCount )
+		bool				create( const XmlReader* pXml, const XmlElement* pNode, ConvertFunc pConvertFunc, uintsize elementCount )
 		{
 			DynamicString arrayId;
 			DynamicString techniqueSource;
@@ -114,7 +114,7 @@ namespace tiki
 
 				techniques.create( count );
 
-				uintreg techIndex = 0u;
+				uintsize techIndex = 0u;
 				const XmlElement* pParam = pXml->findFirstChild( "param", pAccessorNode );
 				while ( pParam )
 				{
@@ -163,7 +163,7 @@ namespace tiki
 					return false;
 				}
 
-				const uintreg arrayCount = string_tools::parseUInt32( pCountAtt->content );
+				const uintsize arrayCount = string_tools::parseUInt32( pCountAtt->content );
 				data.create( arrayCount );
 
 				Tokenizer tokenizer;
@@ -172,10 +172,10 @@ namespace tiki
 				Array< DynamicString > sourceValues;
 				sourceValues.create( elementCount );
 
-				uintreg i = 0u;
-				uintreg c = 0u;
-				uintreg stringIndex = 0;
-				while ( stringIndex != (uintreg)-1 )
+				uintsize i = 0u;
+				uintsize c = 0u;
+				uintsize stringIndex = 0;
+				while ( stringIndex != (uintsize)-1 )
 				{
 					DynamicString value = tokenizer.findNext( &stringIndex );
 
@@ -225,9 +225,9 @@ namespace tiki
 
 		float* pValues = &mtx.x.x;
 
-		uintreg j = 0u;
-		uintreg stringIndex = 0;
-		while ( stringIndex != (uintreg)-1 )
+		uintsize j = 0u;
+		uintsize stringIndex = 0;
+		while ( stringIndex != (uintsize)-1 )
 		{
 			const DynamicString value = token.findNext( &stringIndex );
 

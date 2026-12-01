@@ -33,20 +33,20 @@ namespace tiki
 			FlipDirection_Vertical
 		};
 
-		void			create( const uintreg width, const uintreg height, GammaType gamma = GammaType_Linear );
+		void			create( const uintsize width, const uintsize height, GammaType gamma = GammaType_Linear );
 		bool			createFromFile( const char* pFileName );
 		void			createFromImage( const HdrImage& imageToCopy );
 
 		void			dispose();
 
-		uintreg			getWidth() const		{ return m_width; }
-		uintreg			getHeight() const		{ return m_height; }
-		uintreg			getChannelCount() const { return ChannelCount; }
+		uintsize		getWidth() const		{ return m_width; }
+		uintsize		getHeight() const		{ return m_height; }
+		uintsize		getChannelCount() const { return ChannelCount; }
 		GammaType		getGammaType() const	{ return m_gammaType; }
 
 		float*			getData() { return m_data.getBegin(); }
 
-		void			resizeImage( uintreg width, uintreg height );
+		void			resizeImage( uintsize width, uintsize height );
 		void			resizeImage( const uint2& size );
 		void			cropImage( const uint4& rect );
 		void			covertGamma( GammaType gammaType );
@@ -58,8 +58,8 @@ namespace tiki
 
 		GammaType		m_gammaType;
 
-		uintreg			m_width;
-		uintreg			m_height;
+		uintsize		m_width;
+		uintsize		m_height;
 
 		Array< float >	m_data;
 

@@ -15,7 +15,7 @@ namespace tiki
 		{
 			fileHandle = nullptr;
 		}
-		
+
 		HANDLE	fileHandle;
 	};
 
@@ -48,13 +48,13 @@ namespace tiki
 		WIN32_FIND_DATAW	searchData;
 	};
 
-	TIKI_INLINE bool convertToPlatformPath( wchar_t* pTargetBuffer, uint targetLength, const char* pSourceBuffer )
+	inline bool convertToPlatformPath( wchar_t* pTargetBuffer, uint targetLength, const char* pSourceBuffer )
 	{
 		if ( !convertUtf8ToWidecharString( pTargetBuffer, targetLength, pSourceBuffer ) )
 		{
 			return false;
 		}
-		
+
 		uint i = 0u;
 		while ( pTargetBuffer[ i ] != L'\0' )
 		{

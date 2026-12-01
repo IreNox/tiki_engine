@@ -32,24 +32,24 @@ namespace tiki
 	{
 	public:
 
-		TIKI_INLINE ResourceDefinition()
+		inline ResourceDefinition()
 		{
 			m_definitionMask = 0u;
 		}
 
-		TIKI_INLINE ResourceDefinition( uint32 definitionMask )
+		inline ResourceDefinition( uint32 definitionMask )
 		{
 			m_definitionMask = definitionMask;
 		}
 
-		TIKI_INLINE void applyHostValues()
+		inline void applyHostValues()
 		{
 			setPlatformType( platform::getHostPlatform() );
 			setGraphicsApi( platform::getHostGraphicsApi() );
 			setSoundApi( platform::getHostSoundApi() );
 		}
 
-		TIKI_INLINE bool isCompatibleWithHost( FlagMask8< ResourceDefinitionFeature > features ) const
+		inline bool isCompatibleWithHost( FlagMask8< ResourceDefinitionFeature > features ) const
 		{
 			bool compatible = true;
 
@@ -74,40 +74,40 @@ namespace tiki
 			return compatible;
 		}
 
-		TIKI_INLINE PlatformType getPlatformType() const
+		inline PlatformType getPlatformType() const
 		{
 			return (PlatformType)((m_definitionMask & ResourceDefinitionMask_Platform_BitMask) >> ResourceDefinitionMask_Platform_FirstBit);
 		}
 
-		TIKI_INLINE void setPlatformType(PlatformType val)
+		inline void setPlatformType(PlatformType val)
 		{
 			m_definitionMask = m_definitionMask & ~ResourceDefinitionMask_Platform_BitMask;
 			m_definitionMask |= val << ResourceDefinitionMask_Platform_FirstBit;
 		}
 
-		TIKI_INLINE GraphicsApi getGraphicsApi() const
+		inline GraphicsApi getGraphicsApi() const
 		{
 			return (GraphicsApi)((m_definitionMask & ResourceDefinitionMask_GraphicsApi_BitMask) >> ResourceDefinitionMask_GraphicsApi_FirstBit);
 		}
 
-		TIKI_INLINE void setGraphicsApi(GraphicsApi val)
+		inline void setGraphicsApi(GraphicsApi val)
 		{
 			m_definitionMask = m_definitionMask & ~ResourceDefinitionMask_GraphicsApi_BitMask;
 			m_definitionMask |= val << ResourceDefinitionMask_GraphicsApi_FirstBit;
 		}
 
-		TIKI_INLINE SoundApi getSoundApi() const
+		inline SoundApi getSoundApi() const
 		{
 			return (SoundApi)((m_definitionMask & ResourceDefinitionMask_SoundApi_BitMask) >> ResourceDefinitionMask_SoundApi_FirstBit);
 		}
 
-		TIKI_INLINE void setSoundApi( SoundApi val )
+		inline void setSoundApi( SoundApi val )
 		{
 			m_definitionMask = m_definitionMask & ~ResourceDefinitionMask_SoundApi_BitMask;
 			m_definitionMask |= val << ResourceDefinitionMask_SoundApi_FirstBit;
 		}
 
-		TIKI_INLINE bool operator==( const ResourceDefinition& rhs ) const
+		inline bool operator==( const ResourceDefinition& rhs ) const
 		{
 			return m_definitionMask == rhs.m_definitionMask;
 		}

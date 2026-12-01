@@ -18,7 +18,7 @@ namespace tiki
 
 	GenericDataTypeEnum::~GenericDataTypeEnum()
 	{
-		for( uintreg i = 0u; i < m_values.getCount(); ++i )
+		for( uintsize i = 0u; i < m_values.getCount(); ++i )
 		{
 			TIKI_DELETE( m_values[ i ].pValue );
 		}
@@ -122,7 +122,7 @@ namespace tiki
 		static const char* s_pValueFormatWithValue	= "\t\t%s_%s = %d,\n";
 
 		DynamicString valuesCode;
-		for( uintreg i = 0u; i < m_values.getCount(); ++i )
+		for( uintsize i = 0u; i < m_values.getCount(); ++i )
 		{
 			const GenericDataEnumValue& value = m_values[ i ];
 
@@ -167,7 +167,7 @@ namespace tiki
 		return true;
 	}
 
-	uintreg GenericDataTypeEnum::getAlignment() const
+	uintsize GenericDataTypeEnum::getAlignment() const
 	{
 		if( m_pBaseType == nullptr )
 		{
@@ -177,7 +177,7 @@ namespace tiki
 		return m_pBaseType->getAlignment();
 	}
 
-	uintreg GenericDataTypeEnum::getSize() const
+	uintsize GenericDataTypeEnum::getSize() const
 	{
 		if( m_pBaseType == nullptr )
 		{
@@ -195,7 +195,7 @@ namespace tiki
 	crc32 GenericDataTypeEnum::getTypeCrc() const
 	{
 		DynamicString typeString;
-		for (uintreg i = 0u; i < m_values.getCount(); ++i)
+		for (uintsize i = 0u; i < m_values.getCount(); ++i)
 		{
 			typeString += m_values[ i ].name;
 		}
@@ -219,7 +219,7 @@ namespace tiki
 
 	void GenericDataTypeEnum::removeValue( const DynamicString& name )
 	{
-		for (uintreg i = 0u; i < m_values.getCount(); ++i)
+		for (uintsize i = 0u; i < m_values.getCount(); ++i)
 		{
 			if ( m_values[ i ].name == name )
 			{
@@ -231,7 +231,7 @@ namespace tiki
 
 	GenericDataValue* GenericDataTypeEnum::getValueByName( const DynamicString& name )
 	{
-		for( uintreg i = 0u; i < m_values.getCount(); ++i )
+		for( uintsize i = 0u; i < m_values.getCount(); ++i )
 		{
 			if( m_values[ i ].name == name )
 			{

@@ -13,7 +13,7 @@ namespace tiki
 	}
 
 	template< typename T >
-	Slice<T>::Slice( T* pData, uintreg* pCount, uintreg capacity )
+	Slice<T>::Slice( T* pData, uintsize* pCount, uintsize capacity )
 		: m_pData( pData )
 		, m_pCount( pCount )
 		, m_capacity( capacity )
@@ -43,25 +43,25 @@ namespace tiki
 	}
 
 	template< typename T >
-	TIKI_FORCE_INLINE T* Slice< T >::pushRange( uintreg count )
+	TIKI_FORCE_INLINE T* Slice< T >::pushRange( uintsize count )
 	{
 		TIKI_ASSERT( count >= 1u );
 		TIKI_ASSERT( *m_pCount + count <= m_capacity );
 
-		const uintreg currentCount = *m_pCount;
+		const uintsize currentCount = *m_pCount;
 		*m_pCount += count;
 
 		return &m_pData[ currentCount ];
 	}
 
 	template< typename T >
-	TIKI_FORCE_INLINE T* Slice< T >::pushRange( const T* pData, uintreg count )
+	TIKI_FORCE_INLINE T* Slice< T >::pushRange( const T* pData, uintsize count )
 	{
 		TIKI_ASSERT( count >= 1u );
 		TIKI_ASSERT( *m_pCount + count <= m_capacity );
 
-		const uintreg currentCount = *m_pCount;
-		for( uintreg i = 0u; i < count; ++i )
+		const uintsize currentCount = *m_pCount;
+		for( uintsize i = 0u; i < count; ++i )
 		{
 			m_pData[ (*m_pCount)++ ] = pData[ i ];
 		}
@@ -82,7 +82,7 @@ namespace tiki
 	}
 
 	template< typename T >
-	TIKI_FORCE_INLINE void Slice< T >::removeUnsortedByIndex( uintreg index )
+	TIKI_FORCE_INLINE void Slice< T >::removeUnsortedByIndex( uintsize index )
 	{
 		TIKI_ASSERT( index < getCount() );
 		m_pData[ index ] = m_pData[ --(*m_pCount) ];
@@ -91,7 +91,7 @@ namespace tiki
 	template< typename T >
 	TIKI_FORCE_INLINE bool Slice< T >::removeUnsortedByValue( const T& value )
 	{
-		for( uintreg i = 0u; i < getCount(); ++i )
+		for( uintsize i = 0u; i < getCount(); ++i )
 		{
 			if( m_pData[ i ] == value )
 			{
@@ -104,7 +104,7 @@ namespace tiki
 	}
 
 	template< typename T >
-	TIKI_FORCE_INLINE uintreg Slice< T >::getIndexOfIterator( const T* pValue ) const
+	TIKI_FORCE_INLINE uintsize Slice< T >::getIndexOfIterator( const T* pValue ) const
 	{
 		TIKI_ASSERT( pValue >= m_pData );
 		TIKI_ASSERT( pValue < getEnd() );
@@ -113,9 +113,9 @@ namespace tiki
 	}
 
 	template< typename T >
-	TIKI_FORCE_INLINE uintreg Slice< T >::getIndexOfValue( const T& value ) const
+	TIKI_FORCE_INLINE uintsize Slice< T >::getIndexOfValue( const T& value ) const
 	{
-		for( uintreg i = 0u; i < m_count; ++i )
+		for( uintsize i = 0u; i < m_count; ++i )
 		{
 			if( m_pData[ i ] == value )
 			{
@@ -127,14 +127,14 @@ namespace tiki
 	}
 
 	template< typename T >
-	TIKI_FORCE_INLINE T& Slice< T >::operator[]( uintreg index )
+	TIKI_FORCE_INLINE T& Slice< T >::operator[]( uintsize index )
 	{
 		TIKI_ASSERT( index < getCount() );
 		return m_pData[ index ];
 	}
 
 	template< typename T >
-	TIKI_FORCE_INLINE const T& Slice< T >::operator[]( uintreg index ) const
+	TIKI_FORCE_INLINE const T& Slice< T >::operator[]( uintsize index ) const
 	{
 		TIKI_ASSERT( index < m_count );
 		return m_pData[ index ];

@@ -31,14 +31,14 @@ namespace tiki
 
 		const XmlAttribute*		findAttributeByName( const char* pName, const XmlElement* pElement ) const;
 
-		uintreg					getChilds( XmlElementList& targetList, const XmlElement* pElement, const char* pName ) const;
+		uintsize					getChilds( XmlElementList& targetList, const XmlElement* pElement, const char* pName ) const;
 
 	private:
 
 		XmlElement*				m_pNode;
 		void*					m_pData;
 
-		static void*			allocateMemory( uintreg _bytes, void* pUserData );
+		static void*			allocateMemory( uintsize _bytes, void* pUserData );
 		static void				errorHandler( const char* pErrorMessage, const char* pBegin, const char* pCurrent );
 	};
 }

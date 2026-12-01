@@ -29,7 +29,7 @@ namespace tiki
 		m_entries.dispose();
 	}
 
-	void GenericDataIterator::openMemberByIndex( uintreg index )
+	void GenericDataIterator::openMemberByIndex( uintsize index )
 	{
 		const Entry& lastEntry = m_entries.getLast();
 
@@ -150,7 +150,7 @@ namespace tiki
 		return lastEntry.entryType;
 	}
 
-	void GenericDataIterator::getElementName( DynamicString& target, uintreg index ) const
+	void GenericDataIterator::getElementName( DynamicString& target, uintsize index ) const
 	{
 		const Entry& lastEntry = m_entries.getLast();
 		if( lastEntry.entryType == GenericDataIteratorEntryType::Object )
@@ -163,7 +163,7 @@ namespace tiki
 		}
 	}
 
-	uintreg GenericDataIterator::getElementCount() const
+	uintsize GenericDataIterator::getElementCount() const
 	{
 		const Entry& lastEntry = m_entries.getLast();
 		return lastEntry.elementCount;
@@ -344,7 +344,7 @@ namespace tiki
 		return ensureValue( m_entries.getCount() );
 	}
 
-	GenericDataValue* GenericDataIterator::ensureValue( uintreg maxIndex )
+	GenericDataValue* GenericDataIterator::ensureValue( uintsize maxIndex )
 	{
 		return nullptr;
 	}

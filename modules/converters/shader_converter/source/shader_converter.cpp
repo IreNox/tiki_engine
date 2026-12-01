@@ -15,7 +15,7 @@
 #include "tiki/shader_converter/shader_preprocessor.hpp"
 #include "tiki/tool_project/project.hpp"
 
-#if TIKI_ENABLED( TIKI_BUILD_MSVC )
+#if TIKI_ENABLED( TIKI_COMPILER_MSVC )
 #	include <d3dcompiler.h>
 #endif
 
@@ -57,7 +57,7 @@ namespace tiki
 		{
 		}
 
-		bool loadFile( const char* pFileName, const void** ppData, uintreg* pSizeInBytes )
+		bool loadFile( const char* pFileName, const void** ppData, uintsize* pSizeInBytes )
 		{
 			bool found = false;
 			Path fullName( pFileName );
@@ -67,7 +67,7 @@ namespace tiki
 			}
 			else
 			{
-				for( uintreg i = 0u; i < m_includePathes.getCount(); ++i )
+				for( uintsize i = 0u; i < m_includePathes.getCount(); ++i )
 				{
 					fullName.setCombinedPath( m_includePathes[ i ], pFileName );
 
@@ -111,7 +111,7 @@ namespace tiki
 		const List< Path >&	m_includePathes;
 	};
 
-#if TIKI_ENABLED( TIKI_BUILD_MSVC )
+#if TIKI_ENABLED( TIKI_COMPILER_MSVC )
 	class ShaderIncludeHandler : public ID3DInclude, public BasicIncludeHandler
 	{
 		TIKI_NONCOPYABLE_CLASS( ShaderIncludeHandler );
@@ -126,7 +126,7 @@ namespace tiki
 		virtual HRESULT	STDMETHODCALLTYPE Open( D3D_INCLUDE_TYPE IncludeType, LPCSTR pFileName, LPCVOID pParentData, LPCVOID *ppData, UINT *pBytes )
 		{
 			const void* pData = nullptr;
-			uintreg dataSize = 0u;
+			uintsize dataSize = 0u;
 			if ( loadFile( pFileName, &pData, &dataSize ) )
 			{
 				*ppData = pData;
@@ -162,12 +162,12 @@ namespace tiki
 	struct FppContext
 	{
 		const char* pSourceData;
-		uintreg		sourceLength;
-		uintreg		sourcePosition;
+		uintsize		sourceLength;
+		uintsize		sourcePosition;
 
 		char*		pTargetData;
-		uintreg		targetLength;
-		uintreg		targetPosition;
+		uintsize		targetLength;
+		uintsize		targetPosition;
 	};
 
 	static char*	fppRead( char* pBuffer, int size, void* pUserData );
@@ -234,7 +234,7 @@ namespace tiki
 		const DynamicString shaderDefine[]	= { "TIKI_VERTEX_SHADER", "TIKI_PIXEL_SHADER", "TIKI_GEOMETRY_SHADER", "TIKI_HULL_SHADER", "TIKI_DOMAIN_SHADER", "TIKI_COMPUTE_SHADER" };
 
 		DynamicString functionNames[ ShaderType_Count ];
-		for (uintreg i = 0u; i < TIKI_COUNT( shaderStart ); ++i)
+		for (uintsize i = 0u; i < TIKI_COUNT( shaderStart ); ++i)
 		{
 			functionNames[ i ] = asset.parameters.getOptionalString( shaderStart[ i ] + "_function_name", "main" );
 		}
@@ -264,7 +264,7 @@ namespace tiki
 			resourceWriter.openDataSection( sectionWriter, SectionType_Main );
 
 			List< ShaderVariantData > shaderVariants;
-			for (uintreg typeIndex = 0u; typeIndex < ShaderType_Count; ++typeIndex )
+			for (uintsize typeIndex = 0u; typeIndex < ShaderType_Count; ++typeIndex )
 			{
 				const ShaderType type = (ShaderType)typeIndex;
 
@@ -273,8 +273,8 @@ namespace tiki
 					continue;
 				}
 
-				const uintreg variantCount = preprocessor.getVariantCount( type );
-				for (uintreg variantIndex = 0u; variantIndex < variantCount; ++variantIndex )
+				const uintsize variantCount = preprocessor.getVariantCount( type );
+				for (uintsize variantIndex = 0u; variantIndex < variantCount; ++variantIndex )
 				{
 					const ShaderVariant& variant = preprocessor.getVariantByIndex( type, variantIndex );
 
@@ -291,7 +291,7 @@ namespace tiki
 					args.defineCode = m_pBaseSourceCode;
 					args.defineCode += variant.defineCode;
 
-					for( uintreg defineTypeIndex = 0u; defineTypeIndex < ShaderType_Count; ++defineTypeIndex )
+					for( uintsize defineTypeIndex = 0u; defineTypeIndex < ShaderType_Count; ++defineTypeIndex )
 					{
 						args.defineCode	+= formatDynamicString( "#define %s %s\n", shaderDefine[ defineTypeIndex ].cStr(), ( typeIndex == defineTypeIndex ? "TIKI_ON" : "TIKI_OFF" ) );
 					}
@@ -320,7 +320,7 @@ namespace tiki
 			sectionWriter.writeUInt32( uint32( shaderVariants.getCount() ) );
 			sectionWriter.writeAlignment( 8u );
 
-			for( uintreg variantIndex = 0u; variantIndex < shaderVariants.getCount(); ++variantIndex )
+			for( uintsize variantIndex = 0u; variantIndex < shaderVariants.getCount(); ++variantIndex )
 			{
 				const ShaderVariantData& shaderVarName = shaderVariants[ variantIndex ];
 
@@ -360,7 +360,7 @@ namespace tiki
 
 	bool ShaderConverter::compileD3dShader( Array< uint8 >& targetData, const ShaderArguments& args, ShaderIncludeHandler& includeHandler ) const
 	{
-#if TIKI_ENABLED( TIKI_BUILD_MSVC )
+#if TIKI_ENABLED( TIKI_COMPILER_MSVC )
 		ID3D10Blob* pBlob		= nullptr;
 		ID3D10Blob* pErrorBlob	= nullptr;
 
@@ -458,8 +458,8 @@ namespace tiki
 				info.slotIndex	= string_tools::parseSInt32( slotIndex.cStr() );
 				info.name		= name;
 
-				const uintreg startIndex	= pSearchBegin - sourceCode.cStr();
-				const uintreg length2		= pSearchEnd - pSearchBegin;
+				const uintsize startIndex	= pSearchBegin - sourceCode.cStr();
+				const uintsize length2		= pSearchEnd - pSearchBegin;
 				sourceCode = sourceCode.remove( startIndex, length2 );
 
 				const DynamicString newCode = formatDynamicString( "layout(shared) uniform %s", name.cStr() );
@@ -502,7 +502,7 @@ namespace tiki
 		const uint32 constantCount = (uint32)constants.getCount();
 		stream.write( &constantCount, sizeof( constantCount ) );
 
-		for (uintreg i = 0u; i < constantCount; ++i)
+		for (uintsize i = 0u; i < constantCount; ++i)
 		{
 			const ShaderConstantInfo& info = constants[ i ];
 			const uint32 nameLength = (uint32)info.name.getLength();
@@ -516,7 +516,7 @@ namespace tiki
 
 		m_openGlMutex.unlock();
 
-		return targetData.create( static_cast< const uint8* >( stream.getData() ), uintreg( stream.getLength() ) );
+		return targetData.create( static_cast< const uint8* >( stream.getData() ), uintsize( stream.getLength() ) );
 	}
 
 	char* fppRead( char* pBuffer, int size, void* pUserData )
@@ -579,7 +579,7 @@ namespace tiki
 	//	context.targetLength		= 1024u * 1024u;
 	//	context.targetPosition		= 0u;
 
-	//	for (uintreg i = 0u; i < pIncludeHandler->getIncludeDirs().getCount(); ++i)
+	//	for (uintsize i = 0u; i < pIncludeHandler->getIncludeDirs().getCount(); ++i)
 	//	{
 	//		pCurrentTag->tag	= FPPTAG_INCLUDE_DIR;
 	//		pCurrentTag->data	= (void*)pIncludeHandler->getIncludeDirs()[ i ].cStr();

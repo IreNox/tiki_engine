@@ -22,7 +22,7 @@ namespace tiki
 						Queue();
 						~Queue();
 
-		bool			create( uintreg capacity );
+		bool			create( uintsize capacity );
 		void			dispose();
 
 		bool			isEmpty() const;
@@ -38,15 +38,15 @@ namespace tiki
 		Reference		getBottom();
 		ConstReference	getBottom() const;
 
-		uintreg			getCount() const;
-		uintreg			getCapacity() const;
+		uintsize			getCount() const;
+		uintsize			getCapacity() const;
 
 	private:
 
 		T*				m_pData;
-		uintreg			m_top;
-		uintreg			m_bottom;
-		uintreg			m_capacity;
+		uintsize			m_top;
+		uintsize			m_bottom;
+		uintsize			m_capacity;
 	};
 }
 

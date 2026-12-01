@@ -24,8 +24,8 @@ namespace tiki
 		const ToolModelHierarchy&		getHierarchy() const { return m_hierarchy; }
 		const ToolModelAnimation&		getAnimation() const { return m_animation; }
 
-		const ToolModelGeometrie&		getGeometryByIndex( uintreg index ) const { return m_geometries[ index ]; }
-		uintreg							getGeometyCount() const { return m_geometries.getCount(); }
+		const ToolModelGeometrie&		getGeometryByIndex( uintsize index ) const { return m_geometries[ index ]; }
+		uintsize							getGeometyCount() const { return m_geometries.getCount(); }
 
 		float							getScale() const { return m_scale; }
 

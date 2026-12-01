@@ -71,7 +71,7 @@ namespace tiki
 			info.dwThreadID = m_platformData.threadId;
 			info.dwFlags	= 0;
 
-#if TIKI_ENABLED( TIKI_BUILD_MSVC )
+#if TIKI_ENABLED( TIKI_COMPILER_MSVC )
 			__try
 			{
 				RaiseException( MS_VC_EXCEPTION, 0, sizeof( info ) / sizeof( ULONG_PTR ), (ULONG_PTR*)&info );

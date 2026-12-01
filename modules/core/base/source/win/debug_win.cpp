@@ -4,7 +4,7 @@
 #include <stdio.h>
 #include <windows.h>
 
-#if TIKI_ENABLED( TIKI_BUILD_MSVC )
+#if TIKI_ENABLED( TIKI_COMPILER_MSVC )
 #   include <crtdbg.h>
 #endif
 
@@ -27,7 +27,7 @@ namespace tiki
 
 	void debug::breakPoint()
 	{
-#if TIKI_ENABLED( TIKI_BUILD_MSVC )
+#if TIKI_ENABLED( TIKI_COMPILER_MSVC )
 		if ( isDebuggerActive() )
 		{
 			__debugbreak();
@@ -42,14 +42,14 @@ namespace tiki
 
 	void debug::breakOnAlloc( int number )
 	{
-#if TIKI_ENABLED( TIKI_BUILD_MSVC )
+#if TIKI_ENABLED( TIKI_COMPILER_MSVC )
 		_CrtSetBreakAlloc( number );
 #endif
 	}
 
 	void debug::dumpMemoryStats()
 	{
-#if TIKI_ENABLED( TIKI_BUILD_DEBUG ) && TIKI_ENABLED( TIKI_BUILD_MSVC )
+#if TIKI_ENABLED( TIKI_BUILD_DEBUG ) && TIKI_ENABLED( TIKI_COMPILER_MSVC )
 		_CrtMemState memState;
 		_CrtMemCheckpoint( &memState );
 

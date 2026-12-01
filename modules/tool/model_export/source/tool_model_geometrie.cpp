@@ -56,7 +56,7 @@ namespace tiki
 		}
 
 		ToolModelSourceBase* pSource = nullptr;
-		for (uintreg i = 0u; i < sources.getCount(); ++i)
+		for (uintsize i = 0u; i < sources.getCount(); ++i)
 		{
 			if ( sources[ i ]->id == sourceId )
 			{
@@ -74,7 +74,7 @@ namespace tiki
 
 	ToolModelSourceBase* getSourceSemantic( Array< ToolModelSourceBase* >& sources, VertexSementic semantic )
 	{
-		for (uintreg i = 0u; i < sources.getCount(); ++i)
+		for (uintsize i = 0u; i < sources.getCount(); ++i)
 		{
 			if ( sources[ i ]->semantic == semantic )
 			{
@@ -128,7 +128,7 @@ namespace tiki
 			ToolModelSourceBase* pSources[ 32u ];
 
 			TIKI_ASSERT( sources.getCount() < TIKI_COUNT( pSources ) );
-			for (uintreg i = 0u; i < sources.getCount(); ++i)
+			for (uintsize i = 0u; i < sources.getCount(); ++i)
 			{
 				pSources[ i ] = &sources[ i ];
 			}
@@ -136,7 +136,7 @@ namespace tiki
 			baseSources.create( pSources, sources.getCount() );
 		}
 
-		for (uintreg i = 0u; i < sources.getCount(); ++i)
+		for (uintsize i = 0u; i < sources.getCount(); ++i)
 		{
 			sources[ i ].create( pXml, sourcesNodes[ i ], stringSourceToFloat, 1u );
 			sources[ i ].userData = TIKI_SIZE_T_MAX;
@@ -145,7 +145,7 @@ namespace tiki
 		sourcesNodes.dispose();
 
 		// parse vertex layout
-		uintreg inputCount = 0u;
+		uintsize inputCount = 0u;
 		{
 			const XmlElement* pVertices = pXml->findFirstChild( "vertices", m_pMeshNode );
 
@@ -201,14 +201,14 @@ namespace tiki
 				Tokenizer token;
 				token.create( pVertexCount->content, " " );
 
-				uintreg index = 0u;
+				uintsize index = 0u;
 				while ( index != -1 )
 				{
 					const DynamicString value = token.findNext( &index ).trim();
 
 					if ( !value.isEmpty() )
 					{
-						uintreg i = string_tools::parseUInt32( value.cStr() );
+						uintsize i = string_tools::parseUInt32( value.cStr() );
 
 						if ( i != 3u )
 						{
@@ -226,7 +226,7 @@ namespace tiki
 			//	return;
 			//}
 
-			//uintreg vertexCount = ParseString::parseUInt32( pCountAtt->content );
+			//uintsize vertexCount = ParseString::parseUInt32( pCountAtt->content );
 
 			const XmlElement* pInput = pXml->findFirstChild( "input", pTriangles );
 			while ( pInput )
@@ -250,22 +250,22 @@ namespace tiki
 			}
 
 			// read indices
-			List< uintreg > indicesData;
+			List< uintsize > indicesData;
 			{
-				List< uintreg > indices;
+				List< uintsize > indices;
 				const XmlElement* pNode = pXml->findFirstChild( "p", pTriangles );
 
 				Tokenizer token;
 				token.create( pNode->content, " " );
 
-				uintreg index = 0u;
+				uintsize index = 0u;
 				while ( index != -1 )
 				{
 					DynamicString value = token.findNext( &index ).trim();
 
 					if ( !value.isEmpty() )
 					{
-						uintreg i = string_tools::parseUInt32( value.cStr() );
+						uintsize i = string_tools::parseUInt32( value.cStr() );
 
 						indices.add( i );
 					}
@@ -275,9 +275,9 @@ namespace tiki
 				TIKI_ASSERT( pPosSource != nullptr );
 
 				List< crc32 > indicesCrc;
-				List< uintreg > indicesCrcIndex;
+				List< uintsize > indicesCrcIndex;
 				List< crc32 > indicesSkinningCrc;
-				for (uintreg i = 0u; i < indices.getCount(); i += inputCount)
+				for (uintsize i = 0u; i < indices.getCount(); i += inputCount)
 				{
 					const crc32 indexCrc = crcBytes( &indices[ i ], 3u * sizeof( indices[ i ] ) );
 					indicesCrc.add( indexCrc );
@@ -289,7 +289,7 @@ namespace tiki
 					{
 						indicesCrcIndex.add( indexCrc );
 
-						for (uintreg j = 0u; j < inputCount; ++j)
+						for (uintsize j = 0u; j < inputCount; ++j)
 						{
 							indicesData.add( indices[ i + j ] );
 						}
@@ -300,10 +300,10 @@ namespace tiki
 					m_indices.add( uint32( crcIndex ) );
 				}
 
-				List< uintreg > indicesSkinningData;
-				List< uintreg > indicesSkinningCount;
-				List< uintreg > indicesSkinningOffset;
-				for (uintreg i = 0u; i < indicesSkinningCrc.getCount(); ++i)
+				List< uintsize > indicesSkinningData;
+				List< uintsize > indicesSkinningCount;
+				List< uintsize > indicesSkinningOffset;
+				for (uintsize i = 0u; i < indicesSkinningCrc.getCount(); ++i)
 				{
 					const crc32 crc = indicesSkinningCrc[ i ];
 
@@ -312,11 +312,11 @@ namespace tiki
 						continue;
 					}
 
-					uintreg count = 0u;
+					uintsize count = 0u;
 
 					indicesSkinningOffset.add( indicesSkinningData.getCount() );
 
-					for (uintreg j = i; j < indicesSkinningCrc.getCount(); ++j )
+					for (uintsize j = i; j < indicesSkinningCrc.getCount(); ++j )
 					{
 						if ( crc == indicesSkinningCrc[ j ] )
 						{
@@ -329,7 +329,7 @@ namespace tiki
 					indicesSkinningCount.add( count );
 				}
 
-				for (uintreg i = 0u; i < m_indices.getCount(); i += 3u)
+				for (uintsize i = 0u; i < m_indices.getCount(); i += 3u)
 				{
 					const uint32 index0 = m_indices[ i + 0u ];
 					const uint32 index1 = m_indices[ i + 1u ];
@@ -348,13 +348,13 @@ namespace tiki
 			}
 
 			// fill vertices
-			uintreg fullStride = 0u;
-			for (uintreg j= 0u; j < sources.getCount(); ++j)
+			uintsize fullStride = 0u;
+			for (uintsize j= 0u; j < sources.getCount(); ++j)
 			{
 				fullStride += sources[ j ].stride;
 			}
 
-			for (uintreg i = 0u; i < sources.getCount(); ++i)
+			for (uintsize i = 0u; i < sources.getCount(); ++i)
 			{
 				const ToolModelSource< float >& source = sources[ i ];
 
@@ -369,15 +369,15 @@ namespace tiki
 					continue;
 				}
 
-				uintreg indexOffset = 0u;
-				for (uintreg j= 0u; j < i; ++j)
+				uintsize indexOffset = 0u;
+				for (uintsize j= 0u; j < i; ++j)
 				{
 					indexOffset += sources[ i ].stride;
 				}
 
-				for (uintreg j = 0u; j < source.stride; ++j)
+				for (uintsize j = 0u; j < source.stride; ++j)
 				{
-					uintreg offset = 0u;
+					uintsize offset = 0u;
 					if ( source.target == "position" )
 					{
 						offset = TIKI_OFFSETOF( ToolModelVertex, position );
@@ -427,14 +427,14 @@ namespace tiki
 
 					float scale = ( source.semantic == VertexSementic_Position ? scaling : 1.0f );
 
-					for (uintreg k = 0u; k < m_vertices.getCount(); ++k)
+					for (uintsize k = 0u; k < m_vertices.getCount(); ++k)
 					{
 						ToolModelVertex& vertex = m_vertices[ k ];
 						float* pTarget = addPointerCast< float >( &vertex, offset );
 
-						const uintreg dataIndex1 = (k * inputCount) + source.userData;
+						const uintsize dataIndex1 = (k * inputCount) + source.userData;
 						TIKI_ASSERT( dataIndex1 != indicesData.getCount() );
-						const uintreg dataIndex2 = (indicesData[ dataIndex1 ] * source.stride) + j;
+						const uintsize dataIndex2 = (indicesData[ dataIndex1 ] * source.stride) + j;
 
 						const float value = source.data[ dataIndex2 ] * scale;
 						*pTarget = value;
@@ -443,7 +443,7 @@ namespace tiki
 			}
 		}
 
-		for (uintreg i = 0u; i < sources.getCount(); ++i)
+		for (uintsize i = 0u; i < sources.getCount(); ++i)
 		{
 			sources[ i ].dispose();
 		}
@@ -507,7 +507,7 @@ namespace tiki
 		Array< uint32 > jointIndices;
 		jointIndices.create( boneNames.data.getCount() );
 
-		for (uintreg i = 0u; i < boneNames.data.getCount(); ++i)
+		for (uintsize i = 0u; i < boneNames.data.getCount(); ++i)
 		{
 			const DynamicString& name				= boneNames.data[ i ];
 			const ToolModelJoint* pJoint	= hierarchy.getJointByName( name );
@@ -535,7 +535,7 @@ namespace tiki
 		const XmlElement* pVertexWeights = pXml->findFirstChild( "vertex_weights", pSkinNode );
 		TIKI_ASSERT( pVertexWeights );
 
-		uintreg inputCount = 0u;
+		uintsize inputCount = 0u;
 		{
 			const XmlElement* pInput = pXml->findFirstChild( "input", pVertexWeights );
 
@@ -552,7 +552,7 @@ namespace tiki
 		}
 
 		//prepare vertices
-		for (uintreg i = 0u; i < m_vertices.getCount(); ++i)
+		for (uintsize i = 0u; i < m_vertices.getCount(); ++i)
 		{
 			ToolModelVertex& vertex = m_vertices[ i ];
 
@@ -575,11 +575,11 @@ namespace tiki
 			Tokenizer tokenCount;
 			tokenCount.create( pCount->content, " \t\n\r", true );
 
-			uintreg i = 0u;
-			uintreg c = 0u;
-			uintreg count = TIKI_SIZE_T_MAX;
-			uintreg index = 0u;
-			uintreg sourceIndex = 0u;
+			uintsize i = 0u;
+			uintsize c = 0u;
+			uintsize count = TIKI_SIZE_T_MAX;
+			uintsize index = 0u;
+			uintsize sourceIndex = 0u;
 			while ( index != TIKI_SIZE_T_MAX )
 			{
 				if ( c == count || count == TIKI_SIZE_T_MAX )
@@ -596,11 +596,11 @@ namespace tiki
 				}
 
 				const DynamicString part	= token.findNext( &index );
-				const uintreg value	= string_tools::parseUInt32( part.cStr() );
+				const uintsize value	= string_tools::parseUInt32( part.cStr() );
 
-				for (uintreg j = 0u; j < m_skinningIndicesCount[ i ]; ++j)
+				for (uintsize j = 0u; j < m_skinningIndicesCount[ i ]; ++j)
 				{
-					const uintreg vertexIndex = m_skinningIndicesOffset[ i ] + j;
+					const uintsize vertexIndex = m_skinningIndicesOffset[ i ] + j;
 					ToolModelVertex& vertex = m_vertices[ m_skinningIndicesData[ vertexIndex ] ];
 
 					Vector3 pos;
@@ -669,15 +669,15 @@ namespace tiki
 
 		Array< Vector3 > tan1;
 		Array< Vector3 > tan2;
-		List< uintreg > indices;
+		List< uintsize > indices;
 		tan1.create( m_vertices.getCount() );
 		tan2.create( m_vertices.getCount() );
 
-		for (uintreg i = 0u; i < m_indices.getCount(); i += 3u)
+		for (uintsize i = 0u; i < m_indices.getCount(); i += 3u)
 		{
-			uintreg i1 = m_indices[ i + 0u ];
-			uintreg i2 = m_indices[ i + 1u ];
-			uintreg i3 = m_indices[ i + 2u ];
+			uintsize i1 = m_indices[ i + 0u ];
+			uintsize i2 = m_indices[ i + 1u ];
+			uintsize i3 = m_indices[ i + 2u ];
 
 			Vector3 v1;
 			Vector3 v2;
@@ -731,7 +731,7 @@ namespace tiki
 			}
 		}
 
-		for (uintreg i = 0u; i < m_vertices.getCount(); ++i)
+		for (uintsize i = 0u; i < m_vertices.getCount(); ++i)
 		{
 			const Vector3& t = tan1[ i ];
 
@@ -779,7 +779,7 @@ namespace tiki
 		Matrix33 normalMatrix;
 		matrix::set( normalMatrix, rotX, rotY, rotZ );
 
-		for (uintreg i = 0u; i < m_vertices.getCount(); ++i)
+		for (uintsize i = 0u; i < m_vertices.getCount(); ++i)
 		{
 			ToolModelVertex& vertex = m_vertices[ i ];
 

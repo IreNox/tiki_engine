@@ -69,7 +69,7 @@ namespace tiki
 			{
 				uint4 rect = { 0, 0, uint32( image.getWidth() ), uint32( image.getHeight() ) };
 				uint32* pRect = &rect.x;
-				for( uintreg k = 0u; k < 4u; ++k )
+				for( uintsize k = 0u; k < 4u; ++k )
 				{
 					pRect[ k ] = string_tools::parseUInt32( values[ k ].cStr() );
 				}

@@ -19,8 +19,8 @@ namespace tiki
 		virtual bool					loadFromXml( XmlElement* pTypeNode ) TIKI_OVERRIDE_FINAL;
 		virtual bool					exportCode( GenericDataExportData& targetData, GenericDataTypeMode mode ) const TIKI_OVERRIDE_FINAL;
 
-		virtual uintreg					getAlignment() const TIKI_OVERRIDE_FINAL;
-		virtual uintreg					getSize() const TIKI_OVERRIDE_FINAL;
+		virtual uintsize					getAlignment() const TIKI_OVERRIDE_FINAL;
+		virtual uintsize					getSize() const TIKI_OVERRIDE_FINAL;
 		virtual DynamicString			getCodeExportName() const TIKI_OVERRIDE_FINAL;
 		virtual crc32					getTypeCrc() const TIKI_OVERRIDE_FINAL;
 

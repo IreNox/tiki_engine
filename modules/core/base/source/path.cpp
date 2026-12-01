@@ -56,17 +56,17 @@ namespace tiki
 		m_basename[ 0u ]	= '\0';
 		m_extension[ 0u ]	= '\0';
 
-		const uintreg pathLength = getStringSize( pPath );
+		const uintsize pathLength = getStringSize( pPath );
 
 		char buffer[ MaxPathLength ];
 		copyString( buffer, sizeof( buffer ), pPath );
 		stringReplace( buffer, '\\', '/' );
 
-		uintreg currentIndex = 0u;
-		const uintreg prefixEnd = stringIndexOf( buffer, ':' );
+		uintsize currentIndex = 0u;
+		const uintsize prefixEnd = stringIndexOf( buffer, ':' );
 		if( prefixEnd != TIKI_SIZE_T_MAX )
 		{
-			const uintreg prefixSize = TIKI_MIN( prefixEnd + 2u, sizeof( m_prefix ) );
+			const uintsize prefixSize = TIKI_MIN( prefixEnd + 2u, sizeof( m_prefix ) );
 			copyString( m_prefix, prefixSize, buffer );
 
 			currentIndex = prefixEnd + 1u;
@@ -77,10 +77,10 @@ namespace tiki
 			currentIndex++;
 		}
 
-		const uintreg directoryEnd = stringLastIndexOf( buffer, '/' );
+		const uintsize directoryEnd = stringLastIndexOf( buffer, '/' );
 		if( directoryEnd != TIKI_SIZE_T_MAX && directoryEnd != currentIndex )
 		{
-			const uintreg directorySize = TIKI_MIN( (directoryEnd - currentIndex) + 1u, sizeof( m_directory ) );
+			const uintsize directorySize = TIKI_MIN( (directoryEnd - currentIndex) + 1u, sizeof( m_directory ) );
 			copyString( m_directory, directorySize, buffer + currentIndex );
 
 			currentIndex = directoryEnd + 1u;
@@ -112,20 +112,20 @@ namespace tiki
 
 	void Path::setFilenameWithExtension( const char* pFilename )
 	{
-		const uintreg filenameSize = getStringSize( pFilename );
+		const uintsize filenameSize = getStringSize( pFilename );
 
-		uintreg filenameEnd = stringLastIndexOf( pFilename, '.' );
+		uintsize filenameEnd = stringLastIndexOf( pFilename, '.' );
 		if( filenameEnd == TIKI_SIZE_T_MAX )
 		{
 			filenameEnd = filenameSize + 1u;
 		}
 
-		const uintreg fileNameSize = TIKI_MIN( filenameEnd + 1u, sizeof( m_basename ) );
+		const uintsize fileNameSize = TIKI_MIN( filenameEnd + 1u, sizeof( m_basename ) );
 		copyString( m_basename, fileNameSize, pFilename );
 
 		if( filenameEnd != filenameSize + 1u )
 		{
-			const uintreg extensionSize = TIKI_MIN( (filenameSize - filenameEnd) + 1u, sizeof( m_extension ) );
+			const uintsize extensionSize = TIKI_MIN( (filenameSize - filenameEnd) + 1u, sizeof( m_extension ) );
 			copyString( m_extension, extensionSize, pFilename + filenameEnd );
 		}
 		else
@@ -175,7 +175,7 @@ namespace tiki
 
 	bool Path::pop()
 	{
-		const uintreg index = stringLastIndexOf( m_directory, '/' );
+		const uintsize index = stringLastIndexOf( m_directory, '/' );
 		if( index == TIKI_SIZE_T_MAX )
 		{
 			return false;
@@ -190,7 +190,7 @@ namespace tiki
 
 	void Path::push( const char* pName )
 	{
-		uintreg index = getStringSize( m_directory );
+		uintsize index = getStringSize( m_directory );
 		copyString( m_directory + index, sizeof( m_directory ) - index, "/" );
 		index++;
 
@@ -209,7 +209,7 @@ namespace tiki
 		const char* pFilename = getFilenameWithExtension();
 		if( !isStringEmpty( pFilename ) )
 		{
-			uintreg index = getStringSize( m_directory );
+			uintsize index = getStringSize( m_directory );
 			if( !isStringEmpty( m_directory ) )
 			{
 				copyString( m_directory + index, sizeof( m_directory ) - index, "/" );
@@ -222,7 +222,7 @@ namespace tiki
 
 		if( !isStringEmpty( path.getDirectory() ) )
 		{
-			uintreg index = getStringSize( m_directory );
+			uintsize index = getStringSize( m_directory );
 			if( !isStringEmpty( m_directory ) )
 			{
 				copyString( m_directory + index, sizeof( m_directory ) - index, "/" );
@@ -284,9 +284,9 @@ namespace tiki
 		case BufferState::DirectoryWithPrefix:
 			{
 				char* pBuffer = m_buffer;
-				uintreg bufferSize = sizeof( m_buffer );
+				uintsize bufferSize = sizeof( m_buffer );
 
-				uintreg stringSize = copyString( pBuffer, bufferSize, m_prefix );
+				uintsize stringSize = copyString( pBuffer, bufferSize, m_prefix );
 				pBuffer += stringSize;
 				bufferSize -= stringSize;
 
@@ -307,7 +307,7 @@ namespace tiki
 			{
 				copyString( m_buffer, sizeof( m_buffer ), m_basename );
 
-				const uintreg bufferSize = getStringSize( m_buffer );
+				const uintsize bufferSize = getStringSize( m_buffer );
 				copyString( m_buffer + bufferSize, sizeof( m_buffer ) - bufferSize, m_extension );
 			}
 			break;
@@ -315,9 +315,9 @@ namespace tiki
 		case BufferState::CompletePath:
 			{
 				char* pBuffer = m_buffer;
-				uintreg bufferSize = sizeof( m_buffer );
+				uintsize bufferSize = sizeof( m_buffer );
 
-				uintreg stringSize = copyString( pBuffer, bufferSize, m_prefix );
+				uintsize stringSize = copyString( pBuffer, bufferSize, m_prefix );
 				pBuffer += stringSize;
 				bufferSize -= stringSize;
 

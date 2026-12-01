@@ -4,13 +4,13 @@
 #include <cstdarg>
 #include <cstdio>
 
-#if TIKI_ENABLED( TIKI_BUILD_MSVC )
+#if TIKI_ENABLED( TIKI_COMPILER_MSVC )
 #   include <windows.h>
 #endif
 
 namespace tiki
 {
-	void formatStringBuffer( char* pTargetBuffer, uintreg bufferSize, const char* pFormat, ... )
+	void formatStringBuffer( char* pTargetBuffer, uintsize bufferSize, const char* pFormat, ... )
 	{
 		va_list argptr;
 		va_start( argptr, pFormat );
@@ -18,9 +18,9 @@ namespace tiki
 		va_end( argptr );
 	}
 
-#if TIKI_ENABLED( TIKI_BUILD_MSVC )
+#if TIKI_ENABLED( TIKI_COMPILER_MSVC )
 
-	bool convertUtf8ToWidecharString( wchar_t* pTargetBuffer, uintreg targetLengthInCharacters, const char* pSourceBuffer )
+	bool convertUtf8ToWidecharString( wchar_t* pTargetBuffer, uintsize targetLengthInCharacters, const char* pSourceBuffer )
 	{
 		const int result = MultiByteToWideChar(
 			CP_UTF8,
@@ -34,7 +34,7 @@ namespace tiki
 		return result != 0;
 	}
 
-	bool convertWidecharToUtf8String( char* pTargetBuffer, uintreg targetLengthInCharacters, const wchar_t* pSourceBuffer, uintreg length /*= 0u*/ )
+	bool convertWidecharToUtf8String( char* pTargetBuffer, uintsize targetLengthInCharacters, const wchar_t* pSourceBuffer, uintsize length /*= 0u*/ )
 	{
 		const int sourceCount = (length == 0u ? -1 : int(length));
 		const int result = WideCharToMultiByte(
@@ -51,7 +51,7 @@ namespace tiki
 		return result != 0;
 	}
 
-	void formatStringBufferArgs( char* pTargetBuffer, uintreg targetLength, const char* pFormat, va_list args )
+	void formatStringBufferArgs( char* pTargetBuffer, uintsize targetLength, const char* pFormat, va_list args )
 	{
 		_vsprintf_s_l(
 			pTargetBuffer,
@@ -62,9 +62,9 @@ namespace tiki
 		);
 	}
 
-#elif TIKI_ENABLED( TIKI_BUILD_GCC ) || TIKI_ENABLED( TIKI_BUILD_CLANG )
+#elif TIKI_ENABLED( TIKI_COMPILER_GCC ) || TIKI_ENABLED( TIKI_COMPILER_CLANG )
 
-	void formatStringBufferArgs( char* pTargetBuffer, uintreg targetLength, const char* pFormat, va_list args )
+	void formatStringBufferArgs( char* pTargetBuffer, uintsize targetLength, const char* pFormat, va_list args )
 	{
 		vsnprintf( pTargetBuffer, bufferSize, pFormat, args );
 	}

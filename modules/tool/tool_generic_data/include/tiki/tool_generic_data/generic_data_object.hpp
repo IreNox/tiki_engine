@@ -36,21 +36,21 @@ namespace tiki
 		const GenericDataObject*		getParentObject() const { return m_pParentObject; }
 
 		//bool							hasField( const DynamicString& name ) const;
-		uintreg							getFieldCount() const { return m_fields.getCount(); }
+		uintsize							getFieldCount() const { return m_fields.getCount(); }
 
-		const DynamicString&			getFieldName( uintreg index ) const;
-		const GenericDataType*			getFieldType( uintreg index ) const;
-		GenericDataValue*				getFieldValue( uintreg index, bool createMissing );
-		const GenericDataValue*			getFieldValue( uintreg index ) const;
-		bool							setFieldValue( uintreg index, GenericDataValue* pValue );
+		const DynamicString&			getFieldName( uintsize index ) const;
+		const GenericDataType*			getFieldType( uintsize index ) const;
+		GenericDataValue*				getFieldValue( uintsize index, bool createMissing );
+		const GenericDataValue*			getFieldValue( uintsize index ) const;
+		bool							setFieldValue( uintsize index, GenericDataValue* pValue );
 		GenericDataValue*				getFieldValue( const DynamicString& name, bool createMissing );
 		const GenericDataValue*			getFieldValue( const DynamicString& name ) const;
-		GenericDataLevelValue			getFieldLevelValue( uintreg index );
-		GenericDataLevelValue			getFieldLevelValue( uintreg index ) const;
+		GenericDataLevelValue			getFieldLevelValue( uintsize index );
+		GenericDataLevelValue			getFieldLevelValue( uintsize index ) const;
 		GenericDataLevelValue			getFieldLevelValue( const DynamicString& name );
 		GenericDataLevelValue			getFieldLevelValue( const DynamicString& name ) const;
 
-		void							removeField( uintreg index );
+		void							removeField( uintsize index );
 		bool							removeField( const DynamicString& name );
 
 #if TIKI_ENABLED( TIKI_GENERIC_DATA_CONVERTER )
@@ -65,8 +65,8 @@ namespace tiki
 		virtual const char*				getNodeName() const TIKI_OVERRIDE_FINAL;
 
 		virtual GenericDataValue*		addElementValue( const XmlElement* pNode ) TIKI_OVERRIDE_FINAL;
-		virtual GenericDataValue*		getElementValue( uintreg index ) TIKI_OVERRIDE_FINAL;
-		virtual uintreg					getElementCount() TIKI_OVERRIDE_FINAL;
+		virtual GenericDataValue*		getElementValue( uintsize index ) TIKI_OVERRIDE_FINAL;
+		virtual uintsize					getElementCount() TIKI_OVERRIDE_FINAL;
 
 	private:
 
@@ -84,7 +84,7 @@ namespace tiki
 
 		FieldArray						m_fields;
 
-		GenericDataLevelValue			getFieldLevelValueInternal( uintreg index, bool firstLevel );
-		GenericDataLevelValue			getFieldLevelValueInternal( uintreg index, bool firstLevel ) const;
+		GenericDataLevelValue			getFieldLevelValueInternal( uintsize index, bool firstLevel );
+		GenericDataLevelValue			getFieldLevelValueInternal( uintsize index, bool firstLevel ) const;
 	};
 }

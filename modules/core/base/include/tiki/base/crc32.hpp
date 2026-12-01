@@ -8,7 +8,7 @@
 
 namespace tiki
 {
-	 TIKI_FORCE_INLINE crc32 crcAddBytes( crc32 currentValue, const void* pBytes, uintreg len )
+	 TIKI_FORCE_INLINE crc32 crcAddBytes( crc32 currentValue, const void* pBytes, uintsize len )
 	 {
 		 /* CRC polynomial 0xedb88320 */
 		 static const uint32 crc_32_tab[] = {
@@ -68,7 +68,7 @@ namespace tiki
 		 return ~oldcrc32;
 	 }
 
-	 TIKI_FORCE_INLINE crc32 crcBytes( const void* pBytes, uintreg lenght )
+	 TIKI_FORCE_INLINE crc32 crcBytes( const void* pBytes, uintsize lenght )
 	 {
 		 return crcAddBytes( 0u, pBytes, lenght );
 	 }

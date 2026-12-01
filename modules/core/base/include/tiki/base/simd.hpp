@@ -4,7 +4,7 @@
 
 #include "tiki/base/types.hpp"
 
-#if TIKI_ENABLED( TIKI_BUILD_MSVC ) || (defined( __MMX__ ) && defined( __SSE__ ))
+#if TIKI_ENABLED( TIKI_COMPILER_MSVC ) || (defined( __MMX__ ) && defined( __SSE__ ))
 #	include "../../../source/win/simd_types_win.hpp"
 #else
 #	include "../../../source/simd_floatemulation_types.hpp"
@@ -29,88 +29,88 @@ namespace tiki
 		TIKI_SIMD_INLINE vf32	set_f32( const float value );
 		TIKI_SIMD_INLINE vf32	set_f32( const float x, const float y, const float z, const float w );
 		TIKI_SIMD_INLINE vf32	set_f32( const float* pValues );
-		TIKI_SIMD_INLINE vf32	set_f32( const float* pValues, const uintreg offset );
+		TIKI_SIMD_INLINE vf32	set_f32( const float* pValues, const uintsize offset );
 		TIKI_SIMD_INLINE vf32	set_f32u( const float* pValues );
-		TIKI_SIMD_INLINE vf32	set_f32u( const float* pValues, const uintreg offset );
+		TIKI_SIMD_INLINE vf32	set_f32u( const float* pValues, const uintsize offset );
 
 		TIKI_SIMD_INLINE vi32	set_i32( const sint32 value );
 		TIKI_SIMD_INLINE vi32	set_i32( const sint32 x, const sint32 y, const sint32 z, const sint32 w );
 		TIKI_SIMD_INLINE vi32	set_i32( const sint32* pValues );
-		TIKI_SIMD_INLINE vi32	set_i32( const sint32* pValues, const uintreg offset );
+		TIKI_SIMD_INLINE vi32	set_i32( const sint32* pValues, const uintsize offset );
 		TIKI_SIMD_INLINE vi32	set_i32u( const sint32* pValues );
-		TIKI_SIMD_INLINE vi32	set_i32u( const sint32* pValues, const uintreg offset );
+		TIKI_SIMD_INLINE vi32	set_i32u( const sint32* pValues, const uintsize offset );
 
 		TIKI_SIMD_INLINE vi16	set_i16( const sint16 value );
 		TIKI_SIMD_INLINE vi16	set_i16( const sint16 a, const sint16 b, const sint16 c, const sint16 d, const sint16 e, const sint16 f, const sint16 g, const sint16 h );
 		TIKI_SIMD_INLINE vi16	set_i16( const sint16* pValues );
-		TIKI_SIMD_INLINE vi16	set_i16( const sint16* pValues, const uintreg offset );
+		TIKI_SIMD_INLINE vi16	set_i16( const sint16* pValues, const uintsize offset );
 		TIKI_SIMD_INLINE vi16	set_i16u( const sint16* pValues );
-		TIKI_SIMD_INLINE vi16	set_i16u( const sint16* pValues, const uintreg offset );
+		TIKI_SIMD_INLINE vi16	set_i16u( const sint16* pValues, const uintsize offset );
 
 		//TIKI_SIMD_INLINE vi8	set_i8( sint8 value );
 		//TIKI_SIMD_INLINE vi8	set_i8( const sint8* value );
-		//TIKI_SIMD_INLINE vi8	set_i8( const sint8* value, uintreg offset );
+		//TIKI_SIMD_INLINE vi8	set_i8( const sint8* value, uintsize offset );
 
 		//TIKI_SIMD_INLINE vu32	set_u32( uint32 value );
 		//TIKI_SIMD_INLINE vu32	set_u32( const uint32* value );
-		//TIKI_SIMD_INLINE vu32	set_u32( const uint32* value, uintreg offset );
+		//TIKI_SIMD_INLINE vu32	set_u32( const uint32* value, uintsize offset );
 
 		//TIKI_SIMD_INLINE vu16	set_u16( uint16 value );
 		//TIKI_SIMD_INLINE vu16	set_u16( const uint16* value );
-		//TIKI_SIMD_INLINE vu16	set_u16( const uint16* value, uintreg offset );
+		//TIKI_SIMD_INLINE vu16	set_u16( const uint16* value, uintsize offset );
 
 		//TIKI_SIMD_INLINE vu8	set_u8( uint8 value );
 		//TIKI_SIMD_INLINE vu8	set_u8( const uint8* value );
-		//TIKI_SIMD_INLINE vu8	set_u8( const uint8* value, uintreg offset );
+		//TIKI_SIMD_INLINE vu8	set_u8( const uint8* value, uintsize offset );
 
 
 		//////////////////////////////////////////////////////////////////////////
 		// store
 
 		TIKI_SIMD_INLINE void	get_f32( float* pTarget, const vf32 value );
-		TIKI_SIMD_INLINE void	get_f32( float* pTarget, const uintreg offset, const vf32 value );
+		TIKI_SIMD_INLINE void	get_f32( float* pTarget, const uintsize offset, const vf32 value );
 		TIKI_SIMD_INLINE float	get_f32_x( const vf32 value );
 		TIKI_SIMD_INLINE float	get_f32_y( const vf32 value );
 		TIKI_SIMD_INLINE float	get_f32_z( const vf32 value );
 		TIKI_SIMD_INLINE float	get_f32_w( const vf32 value );
 
 		TIKI_SIMD_INLINE void	get_i32( sint32* pTarget, const vi32 value );
-		TIKI_SIMD_INLINE void	get_i32( sint32* pTarget, const uintreg offset, const vi32 value );
+		TIKI_SIMD_INLINE void	get_i32( sint32* pTarget, const uintsize offset, const vi32 value );
 		TIKI_SIMD_INLINE sint32	get_i32_x( const vi32 value );
 		TIKI_SIMD_INLINE sint32	get_i32_y( const vi32 value );
 		TIKI_SIMD_INLINE sint32	get_i32_z( const vi32 value );
 		TIKI_SIMD_INLINE sint32	get_i32_w( const vi32 value );
 
 		//TIKI_SIMD_INLINE void	get_i16( sint16* pTarget, const vi16 value );
-		//TIKI_SIMD_INLINE void	get_i16( sint16* pTarget, const uintreg offset, const vi16 value );
+		//TIKI_SIMD_INLINE void	get_i16( sint16* pTarget, const uintsize offset, const vi16 value );
 		//TIKI_SIMD_INLINE sint16	get_i16_x( const vi16 value );
 		//TIKI_SIMD_INLINE sint16	get_i16_y( const vi16 value );
 		//TIKI_SIMD_INLINE sint16	get_i16_z( const vi16 value );
 		//TIKI_SIMD_INLINE sint16	get_i16_w( const vi16 value );
 
 		//TIKI_SIMD_INLINE void	get_i8( sint8* pTarget, vi8 value);
-		//TIKI_SIMD_INLINE void	get_i8( sint8* pTarget, uintreg offset, vi8 value);
+		//TIKI_SIMD_INLINE void	get_i8( sint8* pTarget, uintsize offset, vi8 value);
 		//TIKI_SIMD_INLINE sint8	get_x_i8( vi8 value );
 		//TIKI_SIMD_INLINE sint8	get_y_i8( vi8 value );
 		//TIKI_SIMD_INLINE sint8	get_z_i8( vi8 value );
 		//TIKI_SIMD_INLINE sint8	get_w_i8( vi8 value );
 
 		//TIKI_SIMD_INLINE void	get_u32( sint32* pTarget, vu32 value);
-		//TIKI_SIMD_INLINE void	get_u32( sint32* pTarget, uintreg offset, vu32 value);
+		//TIKI_SIMD_INLINE void	get_u32( sint32* pTarget, uintsize offset, vu32 value);
 		//TIKI_SIMD_INLINE sint32	get_x_u32( vu32 value );
 		//TIKI_SIMD_INLINE sint32	get_y_u32( vu32 value );
 		//TIKI_SIMD_INLINE sint32	get_z_u32( vu32 value );
 		//TIKI_SIMD_INLINE sint32	get_w_u32( vu32 value );
 
 		//TIKI_SIMD_INLINE void	get_u16( sint16* pTarget, vu16 value);
-		//TIKI_SIMD_INLINE void	get_u16( sint16* pTarget, uintreg offset, vu16 value);
+		//TIKI_SIMD_INLINE void	get_u16( sint16* pTarget, uintsize offset, vu16 value);
 		//TIKI_SIMD_INLINE sint16	get_x_u16( vu16 value );
 		//TIKI_SIMD_INLINE sint16	get_y_u16( vu16 value );
 		//TIKI_SIMD_INLINE sint16	get_z_u16( vu16 value );
 		//TIKI_SIMD_INLINE sint16	get_w_u16( vu16 value );
 
 		//TIKI_SIMD_INLINE void	get_u8( sint8* pTarget, vu8 value);
-		//TIKI_SIMD_INLINE void	get_u8( sint8* pTarget, uintreg offset, vu8 value);
+		//TIKI_SIMD_INLINE void	get_u8( sint8* pTarget, uintsize offset, vu8 value);
 		//TIKI_SIMD_INLINE sint8	get_x_u8( vu8 value );
 		//TIKI_SIMD_INLINE sint8	get_y_u8( vu8 value );
 		//TIKI_SIMD_INLINE sint8	get_z_u8( vu8 value );
@@ -184,7 +184,7 @@ namespace tiki
 		//////////////////////////////////////////////////////////////////////////
 		// special
 
-		//TIKI_SIMD_INLINE vf32	shuffle_f32( const vf32 v1, const vf32 v2, uintreg mask );
+		//TIKI_SIMD_INLINE vf32	shuffle_f32( const vf32 v1, const vf32 v2, uintsize mask );
 
 		TIKI_SIMD_INLINE vf32	splat_x_f32( const vf32 value );
 		TIKI_SIMD_INLINE vf32	splat_y_f32( const vf32 value );
@@ -198,7 +198,7 @@ namespace tiki
 	}
 }
 
-#if TIKI_ENABLED( TIKI_BUILD_MSVC ) || (defined( __MMX__ ) && defined( __SSE__ ))
+#if TIKI_ENABLED( TIKI_COMPILER_MSVC ) || (defined( __MMX__ ) && defined( __SSE__ ))
 #	include "../../../source/win/simd_win.inl"
 #else
 #	include "../../../source/simd_floatemulation.inl"

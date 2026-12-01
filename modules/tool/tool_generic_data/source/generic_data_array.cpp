@@ -54,7 +54,7 @@ namespace tiki
 		m_pType = pCopyFrom->getType();
 
 		m_elements.resize( pCopyFrom->getCount() );
-		for( uintreg i = 0u; i < pCopyFrom->getCount(); ++i )
+		for( uintsize i = 0u; i < pCopyFrom->getCount(); ++i )
 		{
 			m_elements[ i ] = TIKI_NEW( GenericDataValue )( m_pType->getBaseType() );
 			if( !m_elements[ i ]->setCopyFromValue( m_collection, pCopyFrom->getElement( i ) ) )
@@ -69,7 +69,7 @@ namespace tiki
 
 	void GenericDataArray::dispose()
 	{
-		for (uintreg i = 0u; i < m_elements.getCount(); ++i)
+		for (uintsize i = 0u; i < m_elements.getCount(); ++i)
 		{
 			TIKI_DELETE( m_elements[ i ] );
 		}
@@ -121,17 +121,17 @@ namespace tiki
 		return pValue;
 	}
 
-	GenericDataValue* GenericDataArray::getElement( uintreg index )
+	GenericDataValue* GenericDataArray::getElement( uintsize index )
 	{
 		return m_elements[ index ];
 	}
 
-	const GenericDataValue* GenericDataArray::getElement( uintreg index ) const
+	const GenericDataValue* GenericDataArray::getElement( uintsize index ) const
 	{
 		return m_elements[ index ];
 	}
 
-	bool GenericDataArray::removeElement( uintreg index )
+	bool GenericDataArray::removeElement( uintsize index )
 	{
 		if ( index >= m_elements.getCount() )
 		{
@@ -155,7 +155,7 @@ namespace tiki
 		dataKey = sectionWriter.addDataPoint();
 
 		bool ok = true;
-		for (uintreg i = 0u; i < m_elements.getCount(); ++i)
+		for (uintsize i = 0u; i < m_elements.getCount(); ++i)
 		{
 			const GenericDataValue* pValue = m_elements[ i ];
 			ok &= writeValueToResource( sectionWriter, m_pType->getBaseType(), *pValue );
@@ -196,7 +196,7 @@ namespace tiki
 		return addElement( false );
 	}
 
-	GenericDataValue* GenericDataArray::getElementValue( uintreg index )
+	GenericDataValue* GenericDataArray::getElementValue( uintsize index )
 	{
 		if( index >= m_elements.getCount() )
 		{
@@ -206,7 +206,7 @@ namespace tiki
 		return getElement( index );
 	}
 
-	uintreg GenericDataArray::getElementCount()
+	uintsize GenericDataArray::getElementCount()
 	{
 		return m_elements.getCount();
 	}

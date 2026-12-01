@@ -22,8 +22,8 @@ namespace tiki
 		void					dispose();
 
 		bool					isTypeEnabled( ShaderType type ) const				{ return m_variants[ type ].getCount() != 0u; }
-		uintreg					getVariantCount( ShaderType type ) const			{ return m_variants[ type ].getCount(); }
-		const ShaderVariant&	getVariantByIndex( ShaderType type, uintreg index )	{ return m_variants[ type ][ index ]; }
+		uintsize					getVariantCount( ShaderType type ) const			{ return m_variants[ type ].getCount(); }
+		const ShaderVariant&	getVariantByIndex( ShaderType type, uintsize index )	{ return m_variants[ type ][ index ]; }
 
 		const DynamicString&	getSourceCode() const								{ return m_sourceCode; };
 

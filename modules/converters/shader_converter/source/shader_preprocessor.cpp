@@ -126,7 +126,7 @@ namespace tiki
 				TIKI_TRACE_ERROR( "Unable to get include expression.\n" );
 				break;
 			}
-			const uintreg expBeginIndex = pExpressionBegin - resultCode.cStr();
+			const uintsize expBeginIndex = pExpressionBegin - resultCode.cStr();
 
 			const char* pMatchBegin = nullptr;
 			int matchLength = 0u;

@@ -86,8 +86,8 @@ namespace tiki
 
 		FT_GlyphSlot slot = face->glyph;
 
-		const uintreg baseSize	= uintreg( sqrtf( float( allChars.getLength() ) + 1.0f ) ) * fontSize * fontSize;
-		const uintreg imageSize	= getNextPowerOfTwo( baseSize );
+		const uintsize baseSize	= uintsize( sqrtf( float( allChars.getLength() ) + 1.0f ) ) * fontSize * fontSize;
+		const uintsize imageSize	= getNextPowerOfTwo( baseSize );
 		const float floatSize	= (float)imageSize;
 
 		const uint imageWidth	= ( mode3D ? fontSize * allChars.getLength() : imageSize );
@@ -98,13 +98,13 @@ namespace tiki
 
 		uint2 imagePos = { 3u, 3u };
 
-		const uintreg rowPitch = ( image.getWidth() * image.getChannelCount() );
+		const uintsize rowPitch = ( image.getWidth() * image.getChannelCount() );
 
 		List< FontChar > chars;
 		chars.resize( 256u );
 		memory::zero( chars.getBegin(), chars.getCount() * sizeof( FontChar ) );
 
-		for (uintreg charIndex = 0u; charIndex < allChars.getLength(); ++charIndex)
+		for (uintsize charIndex = 0u; charIndex < allChars.getLength(); ++charIndex)
 		{
 			const char c = allChars[ charIndex ];
 			const int glyph_index = FT_Get_Char_Index( face, c );
@@ -121,10 +121,10 @@ namespace tiki
 				continue;
 			}
 
-			const uintreg imagePosX		= uintreg( imagePos.x ) + slot->bitmap_left;
-			const uintreg imagePosY		= uintreg( imagePos.y ) + slot->bitmap_top;
-			const uintreg charWidth		= uintreg( slot->bitmap.width ) + slot->bitmap_left + 2u;
-			const uintreg charHeight	= uintreg( slot->bitmap.rows ) + (fontSize - slot->bitmap_top);
+			const uintsize imagePosX		= uintsize( imagePos.x ) + slot->bitmap_left;
+			const uintsize imagePosY		= uintsize( imagePos.y ) + slot->bitmap_top;
+			const uintsize charWidth		= uintsize( slot->bitmap.width ) + slot->bitmap_left + 2u;
+			const uintsize charHeight	= uintsize( slot->bitmap.rows ) + (fontSize - slot->bitmap_top);
 
 			if ( imagePos.x + charWidth + 1u >= image.getWidth() )
 			{
@@ -166,11 +166,11 @@ namespace tiki
 			const uint yOffset = (mode3D ? (fontSize / 2u) - (slot->bitmap.rows / 2u) : imagePos.y + (fontSize - slot->bitmap_top));
 
 			float* pRow = image.getData() + ( yOffset * rowPitch ) + ( xOffset * image.getChannelCount() );
-			for (uintreg y = 0u; y < (uintreg)slot->bitmap.rows; ++y)
+			for (uintsize y = 0u; y < (uintsize)slot->bitmap.rows; ++y)
 			{
-				for (uintreg x = 0u; x < (uintreg)slot->bitmap.width; ++x)
+				for (uintsize x = 0u; x < (uintsize)slot->bitmap.width; ++x)
 				{
-					const uintreg index = ( y * slot->bitmap.pitch ) + x;
+					const uintsize index = ( y * slot->bitmap.pitch ) + x;
 
 					pRow[ x * image.getChannelCount() ] = (float)slot->bitmap.buffer[ index ] / 255.0f;
 				}

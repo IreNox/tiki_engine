@@ -3,7 +3,7 @@
 #include "tiki/base/types.hpp"
 #include "tiki/base/number_limits.hpp"
 
-#if TIKI_ENABLED( TIKI_BUILD_MSVC ) && TIKI_ENABLED( TIKI_BUILD_64BIT )
+#if TIKI_ENABLED( TIKI_COMPILER_MSVC ) && TIKI_ENABLED( TIKI_BUILD_64BIT )
 #	include <intrin.h>
 #endif
 
@@ -91,7 +91,7 @@ namespace tiki
 
 	TIKI_FORCE_INLINE uint countLeadingZeros64( uint64 value )
 	{
-#if TIKI_ENABLED( TIKI_BUILD_MSVC ) && TIKI_ENABLED( TIKI_BUILD_64BIT )
+#if TIKI_ENABLED( TIKI_COMPILER_MSVC ) && TIKI_ENABLED( TIKI_BUILD_64BIT )
 		unsigned long result = 0u;
 		if( _BitScanReverse64( &result, value ) )
 		{

@@ -48,7 +48,7 @@ namespace tiki
 	}
 
 	template<typename TKey, typename TValue>
-	TIKI_FORCE_INLINE uintreg Map< TKey, TValue >::getCount() const
+	TIKI_FORCE_INLINE uintsize Map< TKey, TValue >::getCount() const
 	{
 		return m_count;
 	}
@@ -66,21 +66,21 @@ namespace tiki
 	}
 
 	template<typename TKey, typename TValue>
-	TIKI_FORCE_INLINE TValue& Map< TKey, TValue >::getValueAt( uintreg index )
+	TIKI_FORCE_INLINE TValue& Map< TKey, TValue >::getValueAt( uintsize index )
 	{
 		TIKI_ASSERT( index < m_count );
 		return m_pData[ index ].value;
 	}
 
 	template<typename TKey, typename TValue>
-	TIKI_FORCE_INLINE const TValue& Map< TKey, TValue >::getValueAt( uintreg index ) const
+	TIKI_FORCE_INLINE const TValue& Map< TKey, TValue >::getValueAt( uintsize index ) const
 	{
 		TIKI_ASSERT( index < m_count );
 		return m_pData[ index ].value;
 	}
 
 	template<typename TKey, typename TValue>
-	TIKI_FORCE_INLINE KeyValuePair< TKey, TValue >& Map< TKey, TValue >::getPairAt( uintreg index )
+	TIKI_FORCE_INLINE KeyValuePair< TKey, TValue >& Map< TKey, TValue >::getPairAt( uintsize index )
 	{
 		TIKI_ASSERT( index < m_capacity );
 		if ( index >= m_count )
@@ -91,7 +91,7 @@ namespace tiki
 	}
 
 	template<typename TKey, typename TValue>
-	TIKI_FORCE_INLINE const KeyValuePair< TKey, TValue >& Map< TKey, TValue >::getPairAt( uintreg index ) const
+	TIKI_FORCE_INLINE const KeyValuePair< TKey, TValue >& Map< TKey, TValue >::getPairAt( uintsize index ) const
 	{
 		TIKI_ASSERT( index < m_capacity );
 		return m_pData[ index ];
@@ -100,7 +100,7 @@ namespace tiki
 	template< typename TKey, typename TValue >
 	TIKI_FORCE_INLINE TValue* tiki::Map< TKey, TValue >::find( const TKey& key )
 	{
-		const uintreg index = findIndex( key );
+		const uintsize index = findIndex( key );
 		if( index == TIKI_SIZE_T_MAX )
 		{
 			return nullptr;
@@ -112,7 +112,7 @@ namespace tiki
 	template< typename TKey, typename TValue >
 	TIKI_FORCE_INLINE const TValue* tiki::Map< TKey, TValue >::find( const TKey& key ) const
 	{
-		const uintreg index = findIndex( key );
+		const uintsize index = findIndex( key );
 		if( index == TIKI_SIZE_T_MAX )
 		{
 			return nullptr;
@@ -126,7 +126,7 @@ namespace tiki
 	{
 		TIKI_ASSERT( pTargetValue != nullptr );
 
-		const uintreg index = findIndex( key );
+		const uintsize index = findIndex( key );
 		if ( index == TIKI_SIZE_T_MAX )
 		{
 			return false;
@@ -139,7 +139,7 @@ namespace tiki
 	template< typename TKey, typename TValue >
 	TIKI_FORCE_INLINE typename Map< TKey, TValue >::InsertResult Map< TKey, TValue >::insertKey( const TKey& key )
 	{
-		const uintreg pos = findPositionIndex( key );
+		const uintsize pos = findPositionIndex( key );
 
 		Pair& pair1 = m_pData[ pos ];
 		if( pos < m_count && pair1.key == key )
@@ -152,7 +152,7 @@ namespace tiki
 
 		checkArraySize( m_count + 1 );
 
-		for( uintreg i = m_count; i > pos; --i )
+		for( uintsize i = m_count; i > pos; --i )
 		{
 			m_pData[ i ] = m_pData[ i - 1 ];
 		}
@@ -171,7 +171,7 @@ namespace tiki
 	template<typename TKey, typename TValue>
 	TIKI_FORCE_INLINE TValue& Map< TKey, TValue >::set( const TKey& key, const TValue& value )
 	{
-		const uintreg pos = findPositionIndex( key );
+		const uintsize pos = findPositionIndex( key );
 
 		Pair& pair1 = m_pData[ pos ];
 		if( pos < m_count && pair1.key == key )
@@ -182,7 +182,7 @@ namespace tiki
 
 		checkArraySize( m_count + 1 );
 
-		for( uintreg i = m_count; i > pos; --i )
+		for( uintsize i = m_count; i > pos; --i )
 		{
 			m_pData[ i ] = m_pData[ i - 1 ];
 		}
@@ -198,14 +198,14 @@ namespace tiki
 	template<typename TKey, typename TValue>
 	TIKI_FORCE_INLINE bool Map< TKey, TValue >::remove( const TKey& key )
 	{
-		const uintreg index = findIndex( key );
+		const uintsize index = findIndex( key );
 		if ( index == TIKI_SIZE_T_MAX )
 		{
 			return false;
 		}
 
 		m_count--;
-		for (uintreg i = index; i < m_count; ++i)
+		for (uintsize i = index; i < m_count; ++i)
 		{
 			m_pData[ i ] = m_pData[ i + 1u ];
 		}
@@ -216,7 +216,7 @@ namespace tiki
 	template<typename TKey, typename TValue>
 	TIKI_FORCE_INLINE TValue& Map< TKey, TValue >::operator[]( const TKey& key )
 	{
-		const uintreg index = findIndex( key );
+		const uintsize index = findIndex( key );
 		if ( index == TIKI_SIZE_T_MAX )
 		{
 			return set( key, TValue() );
@@ -228,7 +228,7 @@ namespace tiki
 	template<typename TKey, typename TValue>
 	TIKI_FORCE_INLINE const TValue& Map< TKey, TValue >::operator[]( const TKey& key ) const
 	{
-		const uintreg index = findIndex( key );
+		const uintsize index = findIndex( key );
 		TIKI_ASSERT( index != TIKI_SIZE_T_MAX );
 
 		return m_pData[index].value;
@@ -255,7 +255,7 @@ namespace tiki
 			m_capacity	= 0u;
 		}
 
-		for( uintreg i = 0u; i < m_count; ++i )
+		for( uintsize i = 0u; i < m_count; ++i )
 		{
 			m_pData[ i ] = copy.m_pData[ i ];
 		}
@@ -286,7 +286,7 @@ namespace tiki
 	}
 
 	template<typename TKey, typename TValue>
-	TIKI_FORCE_INLINE uintreg Map< TKey, TValue >::findIndex( const TKey& key ) const
+	TIKI_FORCE_INLINE uintsize Map< TKey, TValue >::findIndex( const TKey& key ) const
 	{
 		if ( m_count == 0u )
 		{
@@ -321,7 +321,7 @@ namespace tiki
 	}
 
 	template<typename TKey, typename TValue>
-	TIKI_FORCE_INLINE uintreg Map< TKey, TValue >::findPositionIndex( const TKey& key ) const
+	TIKI_FORCE_INLINE uintsize Map< TKey, TValue >::findPositionIndex( const TKey& key ) const
 	{
 		if( m_count == 0u )
 		{
@@ -349,13 +349,13 @@ namespace tiki
 			}
 		}
 
-		return uintreg( rangeStart );
+		return uintsize( rangeStart );
 	}
 
 	template<typename TKey, typename TValue>
-	TIKI_FORCE_INLINE uintreg Map< TKey, TValue >::getNextSize( uintreg targetSize )
+	TIKI_FORCE_INLINE uintsize Map< TKey, TValue >::getNextSize( uintsize targetSize )
 	{
-		uintreg capacity = TIKI_MAX( 2u, m_capacity );
+		uintsize capacity = TIKI_MAX( 2u, m_capacity );
 
 		while ( capacity <= targetSize )
 		{
@@ -366,14 +366,14 @@ namespace tiki
 	}
 
 	template<typename TKey, typename TValue>
-	TIKI_FORCE_INLINE void Map< TKey, TValue >::checkArraySize( uintreg neddedSize )
+	TIKI_FORCE_INLINE void Map< TKey, TValue >::checkArraySize( uintsize neddedSize )
 	{
 		if ( m_capacity < neddedSize )
 		{
-			const uintreg capacity = getNextSize( neddedSize );
+			const uintsize capacity = getNextSize( neddedSize );
 			Pair* pNewData = TIKI_NEW_ARRAY( Pair, capacity, true );
 
-			for (uintreg i = 0u; i < m_count; ++i)
+			for (uintsize i = 0u; i < m_count; ++i)
 			{
 				pNewData[ i ] = m_pData[ i ];
 			}

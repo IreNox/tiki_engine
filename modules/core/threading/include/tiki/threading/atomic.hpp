@@ -6,7 +6,7 @@ namespace tiki
 {
 #if TIKI_ENABLED( TIKI_PLATFORM_WIN )
 	using uint32_atomic = volatile uint32;
-#elif TIKI_ENABLED( TIKI_BUILD_GCC ) || TIKI_ENABLED( TIKI_BUILD_CLANG )
+#elif TIKI_ENABLED( TIKI_COMPILER_GCC ) || TIKI_ENABLED( TIKI_COMPILER_CLANG )
 	using uint32_atomic = uint32;
 #else
 #	error Platform not supported

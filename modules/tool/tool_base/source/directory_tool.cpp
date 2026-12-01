@@ -63,7 +63,7 @@ namespace tiki
 			return false;
 		}
 
-		for( uintreg i = 0u; i < dirFiles.getCount(); ++i )
+		for( uintsize i = 0u; i < dirFiles.getCount(); ++i )
 		{
 			if( path::getExtension( dirFiles[ i ] ) != extension )
 			{
@@ -86,7 +86,7 @@ namespace tiki
 			return false;
 		}
 
-		for( uintreg i = 0u; i < dirDirectories.getCount(); ++i )
+		for( uintsize i = 0u; i < dirDirectories.getCount(); ++i )
 		{
 			const DynamicString subDirectory = path::combine( path, dirDirectories[ i ] );
 			if( !findFiles( targetList, subDirectory, extension, true ) )

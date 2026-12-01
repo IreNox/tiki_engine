@@ -6,8 +6,13 @@
 namespace tiki
 {
 	Project::Project()
+		: Project( platform::getExecutablePath() )
 	{
-		Path projectPath = platform::getExecutablePath();
+	}
+
+	Project::Project( const Path& searchPath )
+	{
+		Path projectPath = searchPath;
 		while( !projectPath.isEmpty() )
 		{
 			Path filePath = projectPath;
@@ -18,21 +23,14 @@ namespace tiki
 				break;
 			}
 
-			projectPath.pop();
+			if( !projectPath.pop() )
+			{
+				TIKI_TRACE_ERROR( "Error: Could not find project path from search path: %s\n", searchPath.getCompletePath() );
+				m_isValid = false;
+				return;
+			}
 		}
 
-		m_projectPath = projectPath;
-		m_contentPath = projectPath;
-		m_contentPath.push( "content" );
-		m_assetBuildPath = projectPath;
-		m_assetBuildPath.push( "asset_build" );
-
-		m_packagePool.create( 4u );
-		m_isValid = loadFromFile();
-	}
-
-	Project::Project( const Path& projectPath )
-	{
 		m_projectPath = projectPath;
 		m_contentPath = projectPath;
 		m_contentPath.push( "content" );
@@ -220,7 +218,7 @@ namespace tiki
 		}
 		else
 		{
-			ok = false;
+			TIKI_TRACE_WARNING( "[project] Project file could not be loaded. Path: %s\n", filePath.getCompletePath() );
 		}
 
 		List< Path > packageFiles;
@@ -235,7 +233,7 @@ namespace tiki
 
 		for( Package& package : m_packages )
 		{
-			package.load( *this );
+			ok &= package.load( *this );
 		}
 
 		return ok;

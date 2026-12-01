@@ -21,7 +21,7 @@ namespace tiki
 	}
 
 	template< typename T >
-	bool Queue< T >::create( uintreg capacity )
+	bool Queue< T >::create( uintsize capacity )
 	{
 		m_pData = TIKI_NEW_ARRAY_ALIGNED( T, capacity, TIKI_DEFAULT_ALIGNMENT, true );
 		if ( m_pData == nullptr )
@@ -67,7 +67,7 @@ namespace tiki
 	{
 		TIKI_ASSERT( isFull() == false );
 
-		const uintreg index = m_bottom;
+		const uintsize index = m_bottom;
 		m_bottom = ( m_bottom + 1u ) % m_capacity;
 		return m_pData[ index ];
 	}
@@ -77,7 +77,7 @@ namespace tiki
 	{
 		TIKI_ASSERT( isFull() == false );
 
-		const uintreg index = m_bottom;
+		const uintsize index = m_bottom;
 		m_bottom = ( m_bottom + 1u ) % m_capacity;
 		m_pData[ index ] = value;
 		return m_pData[ index ];
@@ -91,7 +91,7 @@ namespace tiki
 			return false;
 		}
 
-		const uintreg index = m_top;
+		const uintsize index = m_top;
 		m_top = ( m_top + 1u ) % m_capacity;
 		target = m_pData[ index ];
 		return true;
@@ -140,14 +140,14 @@ namespace tiki
 	}
 
 	template< typename T >
-	uintreg Queue< T >::getCount() const
+	uintsize Queue< T >::getCount() const
 	{
-		const uintreg bottom = m_bottom + ( m_bottom < m_top ? m_capacity : 0u );
+		const uintsize bottom = m_bottom + ( m_bottom < m_top ? m_capacity : 0u );
 		return bottom - m_top;
 	}
 
 	template< typename T >
-	uintreg Queue< T >::getCapacity() const
+	uintsize Queue< T >::getCapacity() const
 	{
 		return m_capacity;
 	}

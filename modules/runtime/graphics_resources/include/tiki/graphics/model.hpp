@@ -24,8 +24,8 @@ namespace tiki
 		const Material*						getMaterial() const { return m_pMaterial; }
 		const ModelHierarchy*				getHierarchy() const { return m_pHierarchy; }
 
-		const ModelGeometry&				getGeometryByIndex( uintreg index ) const { return m_geometries[ index ]; }
-		uintreg								getGeometryCount() const { return m_geometries.getCount(); }
+		const ModelGeometry&				getGeometryByIndex( uintsize index ) const { return m_geometries[ index ]; }
+		uintsize							getGeometryCount() const { return m_geometries.getCount(); }
 
 	protected:
 

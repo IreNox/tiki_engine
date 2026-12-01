@@ -131,7 +131,7 @@ namespace tiki
 		TIKI_ALIGN_PREFIX( 8 )	struct
 		{
 			const T*	m_pRef;
-			uintreg		m_pad0;
+			uintsize		m_pad0;
 		} TIKI_ALIGN_POSTFIX( 8 );
 #endif
 	};
@@ -153,7 +153,7 @@ namespace tiki
 		{
 		}
 
-		TIKI_FORCE_INLINE ResArray( const T* pData, uintreg size )
+		TIKI_FORCE_INLINE ResArray( const T* pData, uintsize size )
 			: m_pData( pData )
 			, m_count( size )
 		{
@@ -171,16 +171,16 @@ namespace tiki
 			m_count	= 0u;
 		}
 
-		TIKI_FORCE_INLINE uintreg			getCount() const { return m_count; }
-		TIKI_FORCE_INLINE uintreg			getCapacity() const { return m_count; }
+		TIKI_FORCE_INLINE uintsize			getCount() const { return m_count; }
+		TIKI_FORCE_INLINE uintsize			getCapacity() const { return m_count; }
 
 		TIKI_FORCE_INLINE ConstIterator		getBegin() const { return m_pData; }
 		TIKI_FORCE_INLINE ConstIterator		getEnd() const { return m_pData + m_count; }
 		TIKI_FORCE_INLINE ConstReference	getFirst() const { return getAt( 0u ); }
 		TIKI_FORCE_INLINE ConstReference	getLast() const { return getAt( m_count - 1u ); }
 
-		TIKI_FORCE_INLINE const T&			getAt( uintreg index ) const { TIKI_ASSERT( index < m_count ); return m_pData[ index ]; }
-		TIKI_FORCE_INLINE const T&			operator[]( uintreg index ) const { return getAt( index ); }
+		TIKI_FORCE_INLINE const T&			getAt( uintsize index ) const { TIKI_ASSERT( index < m_count ); return m_pData[ index ]; }
+		TIKI_FORCE_INLINE const T&			operator[]( uintsize index ) const { return getAt( index ); }
 
 		TIKI_FORCE_INLINE ArrayView< T >	getView() const { return ArrayView< T >( m_pData, m_count ); }
 
@@ -194,14 +194,14 @@ namespace tiki
 
 #if TIKI_ENABLED( TIKI_BUILD_64BIT )
 		const T*		m_pData;
-		uintreg			m_count;
+		uintsize			m_count;
 #else
 		TIKI_ALIGN_PREFIX( 8 )	struct
 		{
 			const T*	m_pData;
-			uintreg		m_pad0;
-			uintreg		m_count;
-			uintreg		m_pad1;
+			uintsize		m_pad0;
+			uintsize		m_count;
+			uintsize		m_pad1;
 		} TIKI_ALIGN_POSTFIX( 8 );
 #endif
 	};

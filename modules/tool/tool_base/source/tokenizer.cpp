@@ -18,20 +18,20 @@ namespace tiki
 		m_token		= "";
 	}
 
-	DynamicString Tokenizer::findNext( uintreg* pIndex /*= nullptr */ )
+	DynamicString Tokenizer::findNext( uintsize* pIndex /*= nullptr */ )
 	{
-		uintreg nextIndex = TIKI_SIZE_T_MAX;
+		uintsize nextIndex = TIKI_SIZE_T_MAX;
 
 		if ( m_tokenAsChars )
 		{
 			bool found = false;
-			uintreg index = m_currentIndex - 1u;
+			uintsize index = m_currentIndex - 1u;
 			const char* pText = m_text.cStr();
 			do
 			{
 				const char tc = pText[ ++index ];
 
-				for (uintreg i = 0u; i < m_token.getLength(); ++i)
+				for (uintsize i = 0u; i < m_token.getLength(); ++i)
 				{
 					if ( tc == m_token[ i ])
 					{

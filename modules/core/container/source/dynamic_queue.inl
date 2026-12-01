@@ -36,13 +36,13 @@ namespace tiki
 	}
 
 	template< class T >
-	uintreg DynamicQueue< T >::getLength() const
+	uintsize DynamicQueue< T >::getLength() const
 	{
 		return m_length;
 	}
 
 	template< class T >
-	uintreg DynamicQueue< T >::getCapacity() const
+	uintsize DynamicQueue< T >::getCapacity() const
 	{
 		return m_capacity;
 	}
@@ -50,8 +50,8 @@ namespace tiki
 	template< class T >
 	void DynamicQueue< T >::clear()
 	{
-		uintreg index = m_top;
-		for( uintreg i = 0u; i < m_length; ++i )
+		uintsize index = m_top;
+		for( uintsize i = 0u; i < m_length; ++i )
 		{
 			m_pData[ index ].~T();
 			index &= m_capacity - 1u;
@@ -64,7 +64,7 @@ namespace tiki
 	}
 
 	template< class T >
-	void DynamicQueue< T >::reserve( uintreg size )
+	void DynamicQueue< T >::reserve( uintsize size )
 	{
 		checkCapacity( size );
 	}
@@ -74,7 +74,7 @@ namespace tiki
 	{
 		checkCapacity( m_length + 1u );
 
-		const uintreg index = m_bottom;
+		const uintsize index = m_bottom;
 		m_bottom = ( m_bottom + 1u ) & (m_capacity - 1u);
 		m_length++;
 
@@ -87,7 +87,7 @@ namespace tiki
 	{
 		checkCapacity( m_length + 1u );
 
-		const uintreg index = m_bottom;
+		const uintsize index = m_bottom;
 		m_bottom = ( m_bottom + 1u ) & (m_capacity - 1u);
 		m_length++;
 
@@ -138,38 +138,38 @@ namespace tiki
 	}
 
 	template< class T >
-	T& DynamicQueue< T >::operator[]( uintreg index )
+	T& DynamicQueue< T >::operator[]( uintsize index )
 	{
 		TIKI_ASSERT( index < m_length );
 
-		const uintreg queueIndex = (m_top + index) & (m_capacity - 1u);
+		const uintsize queueIndex = (m_top + index) & (m_capacity - 1u);
 		return m_pData[ queueIndex ];
 	}
 
 	template< class T >
-	const T& DynamicQueue< T >::operator[]( uintreg index ) const
+	const T& DynamicQueue< T >::operator[]( uintsize index ) const
 	{
 		TIKI_ASSERT( index < m_length );
 
-		const uintreg queueIndex = (m_top + index) & (m_capacity - 1u);
+		const uintsize queueIndex = (m_top + index) & (m_capacity - 1u);
 		return m_pData[ queueIndex ];
 	}
 
 	template< class T >
-	void DynamicQueue< T >::checkCapacity( uintreg capacity )
+	void DynamicQueue< T >::checkCapacity( uintsize capacity )
 	{
 		if( capacity <= m_capacity )
 		{
 			return;
 		}
 
-		const uintreg nextCapacity = getNextPowerOfTwo( capacity );
+		const uintsize nextCapacity = getNextPowerOfTwo( capacity );
 		T* pNewData = (T*)TIKI_ALLOC_ALIGNED( sizeof( T ) * nextCapacity, TIKI_ALIGNOF( T ) );
 		TIKI_ASSERT( pNewData != nullptr );
 
 		if( m_top > m_bottom )
 		{
-			const uintreg endLength = m_capacity - m_top;
+			const uintsize endLength = m_capacity - m_top;
 			memory::copy( pNewData, m_pData + m_top, sizeof( T ) * endLength );
 			memory::copy( pNewData + endLength, m_pData, sizeof( T ) * m_bottom );
 		}

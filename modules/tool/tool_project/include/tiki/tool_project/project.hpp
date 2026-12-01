@@ -18,7 +18,7 @@ namespace tiki
 	public:
 
 										Project();
-										Project( const Path& projectPath );
+										Project( const Path& searchPath );
 										~Project();
 
 		bool							isValid() const { return m_isValid; }

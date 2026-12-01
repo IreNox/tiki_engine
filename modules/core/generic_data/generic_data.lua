@@ -2,7 +2,7 @@ local module = Module:new( "generic_data" );
 
 module:add_files( "source/*.*" );
 module:add_files( "include/**/*.hpp" );
-module:add_files( path.join( tiki.project_path, "content/core/generic_data/types/*.*" ) );
+module:add_files( path.getrelative( os.getcwd(), path.join( tiki.project_path, "content/core/generic_data/types/*.*" ) ) );
 module:add_files( "*.lua" );
 module:add_include_dir( "include" );
 
@@ -18,10 +18,12 @@ module.import_func = function( project )
 	files( { path.join( output_path, "*.hpp" ), path.join( output_path, "*.cpp" ) } );
 
 	local exe_name = iff( tiki.target_platform == Platforms.Windows, ".exe", "" );
-	local exe_path = path.join( tiki.project_path, "engine/buildtools/generic_data_code_generator/generic_data_code_generator" .. exe_name );
+	local exe_path = path.join( tiki.project_path, "build_tools/generic_data_code_generator/generic_data_code_generator" .. exe_name );
 	local content_path = path.join( tiki.project_path, "content" );
 	local arguments = "--content-dir=" .. content_path .. " --target-dir=" .. output_path;
 	local command_line = exe_path .. " " .. arguments;
+
+	print( command_line )
 
 	prebuildcommands { command_line };
 

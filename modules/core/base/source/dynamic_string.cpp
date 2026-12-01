@@ -17,7 +17,7 @@ namespace tiki
 		return result;
 	}
 
-#if TIKI_ENABLED( TIKI_BUILD_MSVC )
+#if TIKI_ENABLED( TIKI_COMPILER_MSVC )
 
 	DynamicString formatDynamicStringArgs( const char* pFormat, va_list argptr )
 	{
@@ -25,7 +25,7 @@ namespace tiki
 		va_list argptrFormat = argptr;
 
 #pragma warning( disable : 4996 )
-		const uintreg len = _vsnprintf( nullptr, 0u, pFormat, argptrCount );
+		const uintsize len = _vsnprintf( nullptr, 0u, pFormat, argptrCount );
 #pragma warning( default : 4996 )
 
 		DynamicString str( len );
@@ -40,24 +40,25 @@ namespace tiki
 		return str;
 	}
 
-#elif TIKI_ENABLED( TIKI_BUILD_GCC ) || TIKI_ENABLED( TIKI_BUILD_CLANG )
+#elif TIKI_ENABLED( TIKI_COMPILER_GCC ) || TIKI_ENABLED( TIKI_COMPILER_CLANG )
 
 	DynamicString formatDynamicStringArgs( const char* pFormat, va_list argptr )
 	{
 		va_list argptrCount = { argptr[ 0 ] };
 		va_list argptrFormat = { argptr[ 0 ] };
 
-		const uintreg len = vsnprintf( nullptr, 0u, pFormat, argptrCount );
+		const uintsize len = vsnprintf( nullptr, 0u, pFormat, argptrCount );
 
 		DynamicString str( len );
 		vsnprintf( (char*)str.cStr(), len + 1u, pFormat, argptrFormat );
 
 		return str;
 	}
-
+#else
+#	error "Compiler not supported"
 #endif
 
-	DynamicString operator ""_s( const char* pString, uintreg length )
+	DynamicString operator ""_s( const char* pString, uintsize length )
 	{
 		return DynamicString( pString, length );
 	}

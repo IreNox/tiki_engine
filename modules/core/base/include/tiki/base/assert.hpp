@@ -27,10 +27,10 @@
 #if TIKI_ENABLED( TIKI_USE_BREAK )
 #	define TIKI_BREAK( message, ... ) ::tiki::debug::traceError( message, ## __VA_ARGS__ ); ::tiki::debug::breakPoint()
 #else
-#	define TIKI_BREAK( message, ... ) *(uintreg*)nullptr = 0u
+#	define TIKI_BREAK( message, ... ) *(uintsize*)nullptr = 0u
 #endif
 
-#if TIKI_ENABLED( TIKI_USE_ASSERT ) && TIKI_ENABLED( TIKI_BUILD_MSVC )
+#if TIKI_ENABLED( TIKI_USE_ASSERT ) && TIKI_ENABLED( TIKI_COMPILER_MSVC )
 #	define TIKI_ASSUME( expr ) __assume( expr )
 #else
 #	define TIKI_ASSUME( expr )

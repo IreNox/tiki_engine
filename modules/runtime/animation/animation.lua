@@ -7,3 +7,4 @@ module:add_include_dir( "include" );
 
 module:add_dependency( "base" );
 module:add_dependency( "math" );
+module:add_dependency( "runtime/graphics_resources" );

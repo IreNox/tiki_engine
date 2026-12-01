@@ -26,7 +26,7 @@ namespace tiki
 			searchNodes( nodes, pHierarchyNode );
 
 			m_joints.create( nodes.getBegin(), nodes.getCount() );
-			for (uintreg i = 0u; i < m_joints.getCount(); ++i)
+			for (uintsize i = 0u; i < m_joints.getCount(); ++i)
 			{
 				ToolModelJoint& joint = m_joints[ i ];
 
@@ -107,7 +107,7 @@ namespace tiki
 	{
 		const crc32 crc = crcString( name );
 
-		for (uintreg i = 0u; i < m_joints.getCount(); ++i)
+		for (uintsize i = 0u; i < m_joints.getCount(); ++i)
 		{
 			const ToolModelJoint& joint = m_joints[ i ];
 
@@ -122,14 +122,14 @@ namespace tiki
 
 	void ToolModelHierarchy::markJointAsUsed( const ToolModelJoint& constJoint )
 	{
-		const uintreg index		= m_joints.getIndexOfIterator( &constJoint );
+		const uintsize index		= m_joints.getIndexOfIterator( &constJoint );
 		ToolModelJoint& joint	= m_joints[ index ];
 		joint.used = true;
 	}
 
 	void ToolModelHierarchy::setBindMatrix( const ToolModelJoint& constJoint, const Matrix44& matrix )
 	{
-		const uintreg index		= m_joints.getIndexOfIterator( &constJoint );
+		const uintsize index		= m_joints.getIndexOfIterator( &constJoint );
 		ToolModelJoint& joint	= m_joints[ index ];
 		joint.skinToBone = matrix;
 	}
@@ -137,7 +137,7 @@ namespace tiki
 	void ToolModelHierarchy::searchNodes( List< ToolModelJoint >& targetList, const XmlElement* pNode )
 	{
 		const XmlElement* pChild	= m_pXml->findFirstChild( "node", pNode );
-		const uintreg parentIndex		= targetList.getCount() - 1u;
+		const uintsize parentIndex		= targetList.getCount() - 1u;
 
 		while ( pChild )
 		{
@@ -161,11 +161,11 @@ namespace tiki
 	void ToolModelHierarchy::calculateFinalIndices()
 	{
 		// mark parents as used
-		for (uintreg i = 0u; i < m_joints.getCount(); ++i)
+		for (uintsize i = 0u; i < m_joints.getCount(); ++i)
 		{
 			if ( m_joints[ i ].parentIndex != TIKI_SIZE_T_MAX )
 			{
-				uintreg parentIndex = m_joints[ i ].parentIndex;
+				uintsize parentIndex = m_joints[ i ].parentIndex;
 
 				while ( parentIndex != TIKI_SIZE_T_MAX )
 				{
@@ -180,7 +180,7 @@ namespace tiki
 		Array< uint32 > mappingTable;
 		mappingTable.create( m_joints.getCount() );
 
-		for (uintreg i = 0u; i < m_joints.getCount(); ++i)
+		for (uintsize i = 0u; i < m_joints.getCount(); ++i)
 		{
 			if ( m_joints[ i ].used )
 			{

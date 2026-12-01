@@ -19,7 +19,7 @@ namespace tiki
 		if ( m_pBaseType != nullptr )
 		{
 			const List< GenericDataStructField >& fields = m_pBaseType->getFields();
-			for (uintreg i = 0u; i < fields.getCount(); ++i)
+			for (uintsize i = 0u; i < fields.getCount(); ++i)
 			{
 				GenericDataStructField& field = m_fields.add();
 				field				= fields[ i ];
@@ -128,8 +128,8 @@ namespace tiki
 
 			GenericDataStructField* pValueField = nullptr;
 			const DynamicString fieldName = pNameAtt->getValue();
-			const uintreg fieldIndex = getFieldIndexByName( fieldName );
-			if( fieldIndex == (uintreg)-1 )
+			const uintsize fieldIndex = getFieldIndexByName( fieldName );
+			if( fieldIndex == (uintsize)-1 )
 			{
 				TIKI_TRACE_WARNING( "%s(%u): Could not find field aith name '%s'.\n", getFilename().cStr(), pChildNode->getLineNumber(), pNameAtt->getValue() );
 				return false;
@@ -206,7 +206,7 @@ namespace tiki
 		static const char* s_pFieldFormat		= "\t\t%s %s;\n";
 
 		DynamicString fieldsCode = "";
-		for (uintreg i = 0u; i < m_fields.getCount(); ++i)
+		for (uintsize i = 0u; i < m_fields.getCount(); ++i)
 		{
 			const GenericDataStructField& field = m_fields[ i ];
 			if ( !isBitSet( field.mode, mode ) || field.isInherited )
@@ -240,12 +240,12 @@ namespace tiki
 		return true;
 	}
 
-	uintreg GenericDataTypeStruct::getAlignment() const
+	uintsize GenericDataTypeStruct::getAlignment() const
 	{
 		return m_alignment;
 	}
 
-	uintreg GenericDataTypeStruct::getSize() const
+	uintsize GenericDataTypeStruct::getSize() const
 	{
 		return m_size;
 	}
@@ -258,7 +258,7 @@ namespace tiki
 	crc32 GenericDataTypeStruct::getTypeCrc() const
 	{
 		DynamicString typeString;
-		for (uintreg i = 0u; i < m_fields.getCount(); ++i)
+		for (uintsize i = 0u; i < m_fields.getCount(); ++i)
 		{
 			const GenericDataStructField& field = m_fields[ i ];
 			typeString += formatDynamicString( "%s%08x", field.name.cStr(), field.pType->getTypeCrc() );
@@ -299,7 +299,7 @@ namespace tiki
 	//
 	//void GenericDataTypeStruct::removeField( const DynamicString& name )
 	//{
-	//	for (uintreg i = 0u; i < m_fields.getCount(); ++i)
+	//	for (uintsize i = 0u; i < m_fields.getCount(); ++i)
 	//	{
 	//		if ( m_fields[ i ].name == name )
 	//		{
@@ -316,7 +316,7 @@ namespace tiki
 
 	const GenericDataStructField* GenericDataTypeStruct::getFieldByName( const DynamicString& name ) const
 	{
-		for (uintreg i = 0u; i < m_fields.getCount(); ++i)
+		for (uintsize i = 0u; i < m_fields.getCount(); ++i)
 		{
 			if ( m_fields[ i ].name == name )
 			{
@@ -328,9 +328,9 @@ namespace tiki
 		return nullptr;
 	}
 
-	uintreg GenericDataTypeStruct::getFieldIndexByName( const DynamicString& name ) const
+	uintsize GenericDataTypeStruct::getFieldIndexByName( const DynamicString& name ) const
 	{
-		for( uintreg i = 0; i < m_fields.getCount(); i++ )
+		for( uintsize i = 0; i < m_fields.getCount(); i++ )
 		{
 			if( m_fields[ i ].name == name )
 			{
@@ -338,7 +338,7 @@ namespace tiki
 			}
 		}
 
-		return (uintreg)-1;
+		return (uintsize)-1;
 	}
 
 	GenericDataTypeStruct::FieldArrayView GenericDataTypeStruct::getLocalFields() const

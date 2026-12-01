@@ -12,7 +12,7 @@ namespace tiki
 
 	bool XmlDocument::loadFromFile( const char* pFilename )
 	{
-		TIKI_COMPILETIME_ASSERT( TIKI_OFFSETOF( XmlDocument, m_document ) == 0u );
+		TIKI_STATIC_ASSERT( TIKI_OFFSETOF( XmlDocument, m_document ) == 0u );
 
 		const tinyxml2::XMLError error = m_document.LoadFile( pFilename );
 		if( error != tinyxml2::XML_SUCCESS )

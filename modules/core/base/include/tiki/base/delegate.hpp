@@ -56,8 +56,8 @@ namespace tiki
 			virtual TReturn				invoke( TParams ... args ) const TIKI_OVERRIDE_FINAL;
 		};
 
-		static constexpr uintreg		InternalDelegateSize		= TIKI_MAX( sizeof( StaticFunctionCallback ), sizeof( InstanceMethodCallback< DefaultInstance > ) );
-		static constexpr uintreg		InternalDelegateAlignment	= TIKI_MAX( TIKI_ALIGNOF( StaticFunctionCallback ), TIKI_ALIGNOF( InstanceMethodCallback< DefaultInstance > ) );
+		static constexpr uintsize		InternalDelegateSize		= TIKI_MAX( sizeof( StaticFunctionCallback ), sizeof( InstanceMethodCallback< DefaultInstance > ) );
+		static constexpr uintsize		InternalDelegateAlignment	= TIKI_MAX( TIKI_ALIGNOF( StaticFunctionCallback ), TIKI_ALIGNOF( InstanceMethodCallback< DefaultInstance > ) );
 
 		alignas( InternalDelegateAlignment )
 		uint8							m_internalCallbackData[ InternalDelegateSize ];

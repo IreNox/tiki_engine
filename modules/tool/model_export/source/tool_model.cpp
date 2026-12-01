@@ -40,7 +40,7 @@ namespace tiki
 		// Geometries
 		bool isSkinned = false;
 
-		for (uintreg i = 0u; i < m_hierarchy.getGeometryInstanceCount(); ++i)
+		for (uintsize i = 0u; i < m_hierarchy.getGeometryInstanceCount(); ++i)
 		{
 			ToolModelGeometrie& geometry = m_geometries.add();
 			geometry.create(
@@ -69,7 +69,7 @@ namespace tiki
 					const DynamicString id = DynamicString( pIdAtt->content ).subString( 1u );
 
 					bool found = false;
-					for (uintreg i = 0u; i < m_geometries.getCount(); ++i)
+					for (uintsize i = 0u; i < m_geometries.getCount(); ++i)
 					{
 						if ( m_geometries[ i ].getDesc().id == id )
 						{
@@ -90,7 +90,7 @@ namespace tiki
 		}
 
 		// transform
-		for (uintreg i = 0u; i < m_geometries.getCount(); ++i)
+		for (uintsize i = 0u; i < m_geometries.getCount(); ++i)
 		{
 			m_geometries[ i ].transformToInstance();
 
@@ -131,7 +131,7 @@ namespace tiki
 	{
 		if ( m_geometries.getCount() > 0u )
 		{
-			for (uintreg i = 0u; i < m_geometries.getCount(); ++i)
+			for (uintsize i = 0u; i < m_geometries.getCount(); ++i)
 			{
 				m_geometries[ i ].dispose();
 			}

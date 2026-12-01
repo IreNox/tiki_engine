@@ -23,12 +23,12 @@ namespace tiki
 		void								create( GenericDataObject* pObject );
 		void								dispose();
 
-		void								openMemberByIndex( uintreg index );
+		void								openMemberByIndex( uintsize index );
 		void								closeMember();
 
 		GenericDataIteratorEntryType		getEntryType() const;
-		void								getElementName( DynamicString& target, uintreg index ) const;
-		uintreg								getElementCount() const;
+		void								getElementName( DynamicString& target, uintsize index ) const;
+		uintsize								getElementCount() const;
 		const GenericDataType*				getType() const;
 		GenericDataValueLevel				getLevel() const;
 		const GenericDataValue*				getValue() const;
@@ -53,8 +53,8 @@ namespace tiki
 		{
 			GenericDataIteratorEntryType	entryType		= GenericDataIteratorEntryType::Invalid;
 			GenericDataValueLevel			level			= GenericDataValueLevel::Invalid;
-			uintreg							elementIndex	= 0u;
-			uintreg							elementCount	= 0u;
+			uintsize							elementIndex	= 0u;
+			uintsize							elementCount	= 0u;
 
 			const GenericDataType*			pType			= nullptr;
 
@@ -69,6 +69,6 @@ namespace tiki
 		DynamicArray< Entry >				m_entries;
 
 		GenericDataValue*					ensureCurrentValue();
-		GenericDataValue*					ensureValue( uintreg maxIndex );
+		GenericDataValue*					ensureValue( uintsize maxIndex );
 	};
 }

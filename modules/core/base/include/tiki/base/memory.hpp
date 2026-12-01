@@ -7,7 +7,7 @@
 
 #define TIKI_MINIMUM_ALIGNMENT TIKI_SIZE_T_BYTES
 
-#if TIKI_ENABLED( TIKI_BUILD_MSVC ) && 0
+#if TIKI_ENABLED( TIKI_COMPILER_MSVC ) && 0
 #	define TIKI_DECLARE_STACKANDZERO( type, name ) type name = { }
 #else
 #	define TIKI_DECLARE_STACKANDZERO( type, name ) type name; memory::zero( name )
@@ -58,33 +58,33 @@ namespace tiki
 	struct MemoryBlock
 	{
 		void*		pStart;
-		uintreg		size;
+		uintsize	size;
 	};
 
 	struct ConstMemoryBlock
 	{
 		const void*	pStart;
-		uintreg		size;
+		uintsize		size;
 	};
 
 	namespace memory
 	{
 #if TIKI_ENABLED( TIKI_BUILD_DEBUG )
-		void*					allocateAlignedMemory( uintreg size, const char* pFileName, int lineNumber, uintreg alignment, bool zeroMemory );
+		void*					allocateAlignedMemory( uintsize size, const char* pFileName, int lineNumber, uintsize alignment, bool zeroMemory );
 
 		template<typename T>
-		TIKI_FORCE_INLINE T*	allocateAlignedObject( const char* pFileName, int lineNumber, uintreg alignment, bool zeroMemory );
+		TIKI_FORCE_INLINE T*	allocateAlignedObject( const char* pFileName, int lineNumber, uintsize alignment, bool zeroMemory );
 
 		template<typename T>
-		TIKI_FORCE_INLINE T*	newArrayAligned( uintreg count, const char* pFileName, int lineNumber, uintreg alignment, bool constructElements);
+		TIKI_FORCE_INLINE T*	newArrayAligned( uintsize count, const char* pFileName, int lineNumber, uintsize alignment, bool constructElements);
 #else
-		void*					allocateAlignedMemory( uintreg size, uintreg alignment, bool zeroMemory );
+		void*					allocateAlignedMemory( uintsize size, uintsize alignment, bool zeroMemory );
 
 		template<typename T>
-		TIKI_FORCE_INLINE T*	allocateAlignedObject( uintreg alignment, bool zeroMemory );
+		TIKI_FORCE_INLINE T*	allocateAlignedObject( uintsize alignment, bool zeroMemory );
 
 		template<typename T>
-		TIKI_FORCE_INLINE T*	newArrayAligned( uintreg count, uintreg alignment, bool constructElements );
+		TIKI_FORCE_INLINE T*	newArrayAligned( uintsize count, uintsize alignment, bool constructElements );
 #endif
 
 		void					freeAligned( void* pPtr );
@@ -96,7 +96,7 @@ namespace tiki
 		TIKI_FORCE_INLINE void	deleteObjectAligned( T* pPtr );
 
 		template<typename T>
-		TIKI_FORCE_INLINE void	deleteArrayAligned( T* pArray, uintreg count );
+		TIKI_FORCE_INLINE void	deleteArrayAligned( T* pArray, uintsize count );
 
 		template<typename T>
 		TIKI_FORCE_INLINE void	callDefaultConstructor( T* pObject );
@@ -104,14 +104,14 @@ namespace tiki
 		template<typename T>
 		void					callDestructor( T* pObject );
 
-		int						compare( const void* pData1, const void* pData2, uintreg sizeInBytes );
-		void					copy( void* pTargetData, const void* pSourceData, uintreg sizeInBytes );
+		int						compare( const void* pData1, const void* pData2, uintsize sizeInBytes );
+		void					copy( void* pTargetData, const void* pSourceData, uintsize sizeInBytes );
 
-		TIKI_FORCE_INLINE void	set8( void* pTargetData, uintreg count, uint8 value );
-		TIKI_FORCE_INLINE void	set16( void* pTargetData, uintreg count, uint16 value );
-		TIKI_FORCE_INLINE void	set32( void* pTargetData, uintreg count, uint32 value );
-		TIKI_FORCE_INLINE void	set64( void* pTargetData, uintreg count, uint64 value );
-		TIKI_FORCE_INLINE void	zero( void* pTargetData, uintreg sizeInBytes );
+		TIKI_FORCE_INLINE void	set8( void* pTargetData, uintsize count, uint8 value );
+		TIKI_FORCE_INLINE void	set16( void* pTargetData, uintsize count, uint16 value );
+		TIKI_FORCE_INLINE void	set32( void* pTargetData, uintsize count, uint32 value );
+		TIKI_FORCE_INLINE void	set64( void* pTargetData, uintsize count, uint64 value );
+		TIKI_FORCE_INLINE void	zero( void* pTargetData, uintsize sizeInBytes );
 
 		template<typename T>
 		TIKI_FORCE_INLINE void	zero( T& pTargetData );

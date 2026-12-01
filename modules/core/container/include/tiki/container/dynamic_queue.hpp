@@ -16,11 +16,11 @@ namespace tiki
 
 		bool			isEmpty() const;
 		bool			hasElements() const;
-		uintreg			getLength() const;
-		uintreg			getCapacity() const;
+		uintsize			getLength() const;
+		uintsize			getCapacity() const;
 
 		void			clear();
-		void			reserve( uintreg size );
+		void			reserve( uintsize size );
 
 		T&				pushBack();
 		void			pushBack( const T& value );
@@ -31,18 +31,18 @@ namespace tiki
 		T&				getFront();
 		const T&		getFront() const;
 
-		T&				operator[]( uintreg index );
-		const T&		operator[]( uintreg index ) const;
+		T&				operator[]( uintsize index );
+		const T&		operator[]( uintsize index ) const;
 
 	private:
 
 		T*				m_pData		= nullptr;
-		uintreg			m_top		= 0u;
-		uintreg			m_bottom	= 0u;
-		uintreg			m_length	= 0u;
-		uintreg			m_capacity	= 0u;
+		uintsize			m_top		= 0u;
+		uintsize			m_bottom	= 0u;
+		uintsize			m_length	= 0u;
+		uintsize			m_capacity	= 0u;
 
-		void			checkCapacity( uintreg capacity );
+		void			checkCapacity( uintsize capacity );
 	};
 }
 

@@ -26,13 +26,13 @@ namespace tiki
 												GenericDataTypeStruct( GenericDataTypeCollection& collection, const DynamicString& name, const DynamicString& filename, GenericDataTypeMode mode, const GenericDataTypeStruct* pBaseType );
 		virtual									~GenericDataTypeStruct();
 
-		virtual bool							loadFromXml( XmlElement* pTypeNode ) TIKI_OVERRIDE;
-		virtual bool							exportCode( GenericDataExportData& targetData, GenericDataTypeMode mode ) const TIKI_OVERRIDE;
+		virtual bool							loadFromXml( XmlElement* pTypeNode ) override;
+		virtual bool							exportCode( GenericDataExportData& targetData, GenericDataTypeMode mode ) const override;
 
-		virtual uintreg							getAlignment() const TIKI_OVERRIDE;
-		virtual uintreg							getSize() const TIKI_OVERRIDE;
-		virtual DynamicString					getCodeExportName() const TIKI_OVERRIDE;
-		virtual crc32							getTypeCrc() const TIKI_OVERRIDE;
+		virtual uintsize							getAlignment() const override;
+		virtual uintsize							getSize() const override;
+		virtual DynamicString					getCodeExportName() const override;
+		virtual crc32							getTypeCrc() const override;
 
 		const GenericDataTypeStruct*			getBaseType() const;
 		bool									isDerivedType( const GenericDataTypeStruct* pType ) const;
@@ -41,12 +41,12 @@ namespace tiki
 		//void									removeField( const DynamicString& name );
 
 		const List< GenericDataStructField >&	getFields() const;
-		uintreg									getFieldCount() const { return m_fields.getCount(); }
+		uintsize									getFieldCount() const { return m_fields.getCount(); }
 		const GenericDataStructField*			getFieldByName( const DynamicString& name ) const;
-		uintreg									getFieldIndexByName( const DynamicString& name ) const;
+		uintsize									getFieldIndexByName( const DynamicString& name ) const;
 
 		FieldArrayView							getLocalFields() const;
-		uintreg									getLocalFieldOffset() const { return m_localFieldOffset; }
+		uintsize									getLocalFieldOffset() const { return m_localFieldOffset; }
 
 		const GenericDataObject*				getDefaultObject() const { return m_pDefaultObject; }
 
@@ -56,10 +56,10 @@ namespace tiki
 
 		GenericDataObject*						m_pDefaultObject;
 
-		uintreg									m_alignment;
-		uintreg									m_size;
+		uintsize									m_alignment;
+		uintsize									m_size;
 
 		List< GenericDataStructField >			m_fields;
-		uintreg									m_localFieldOffset;
+		uintsize									m_localFieldOffset;
 	};
 }

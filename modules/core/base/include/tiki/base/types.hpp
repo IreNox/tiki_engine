@@ -4,7 +4,7 @@
 
 namespace tiki
 {
-#if TIKI_ENABLED( TIKI_BUILD_MSVC )
+#if TIKI_ENABLED( TIKI_COMPILER_MSVC )
 	typedef unsigned __int8		uint8;
 	typedef unsigned __int16	uint16;
 	typedef unsigned __int32	uint32;
@@ -14,7 +14,7 @@ namespace tiki
 	typedef __int16				sint16;
 	typedef __int32				sint32;
 	typedef __int64				sint64;
-#elif TIKI_ENABLED( TIKI_BUILD_GCC ) || TIKI_ENABLED( TIKI_BUILD_CLANG )
+#elif TIKI_ENABLED( TIKI_COMPILER_GCC ) || TIKI_ENABLED( TIKI_COMPILER_CLANG )
 	typedef unsigned char			uint8;
 	typedef unsigned short			uint16;
 	typedef unsigned int			uint32;
@@ -24,26 +24,20 @@ namespace tiki
 	typedef short					sint16;
 	typedef int						sint32;
 	typedef long long int			sint64;
-
-//#	define nullptr 0
 #else
 #	error Platform not supported (or you need to rebuild solution)
 #endif
 
-#if TIKI_ENABLED( TIKI_BUILD_32BIT )
-
+#if TIKI_ENABLED( TIKI_POINTER_32 )
 	typedef sint32			sint;
 	typedef uint32			uint;
 	typedef uint32			uintptr;	// unsigned integer in size of a pointer
-	typedef uint32			uintreg;	// unsigned integer in size of a CPU register
-
-#elif TIKI_ENABLED( TIKI_BUILD_64BIT )
-
+	typedef uint32			uintsize;	// unsigned integer in size of a CPU register
+#elif TIKI_ENABLED( TIKI_POINTER_64 )
 	typedef sint64			sint;
 	typedef uint64			uint;
 	typedef uint64			uintptr;	// unsigned integer in size of a pointer
-	typedef uint64			uintreg;	// unsigned integer in size of a CPU register
-
+	typedef uint64			uintsize;	// unsigned integer in size of a CPU register
 #else
 #	error Platform not suppored
 #endif
@@ -58,11 +52,11 @@ namespace tiki
 
 #define TIKI_COUNT( var )					( sizeof( var ) / sizeof( *var ) )
 
-#if TIKI_ENABLED( TIKI_BUILD_GCC ) || TIKI_ENABLED( TIKI_BUILD_CLANG )
-#	define TIKI_OFFSETOF( type, member )		( __builtin_offsetof( type, member ) )
-#else
-#	define TIKI_OFFSETOF( type, member )		( (uintreg)(&((type*)nullptr)->member) )
-#endif
+//#if TIKI_ENABLED( TIKI_COMPILER_GCC ) || TIKI_ENABLED( TIKI_COMPILER_CLANG )
+//#	define TIKI_OFFSETOF( type, member )		( __builtin_offsetof( type, member ) )
+//#else
+//#	define TIKI_OFFSETOF( type, member )		( (uintsize)(&((type*)nullptr)->member) )
+//#endif
 
 #define TIKI_DEFAULT_ALIGNMENT			0u
 #define TIKI_INVALID_CRC32				0xffffffffu
@@ -73,13 +67,13 @@ namespace tiki
 #define TIKI_CONCAT_HELPER( x1, x2 )	x1 ## x2
 #define TIKI_STRING( text )				# text
 
-#if TIKI_ENABLED( TIKI_BUILD_32BIT )
+#if TIKI_ENABLED( TIKI_POINTER_32 )
 
 #	define TIKI_SIZE_T_MAX		0xffffffffu
 #	define TIKI_SIZE_T_BITS		32u
 #	define TIKI_SIZE_T_BYTES	4u
 
-#elif TIKI_ENABLED( TIKI_BUILD_64BIT )
+#elif TIKI_ENABLED( TIKI_POINTER_64 )
 #	define TIKI_SIZE_T_MAX		0xffffffffffffffffu
 #	define TIKI_SIZE_T_BITS		64u
 #	define TIKI_SIZE_T_BYTES	8u
@@ -87,72 +81,72 @@ namespace tiki
 #	error Platform not suppored
 #endif
 
-#define TIKI_USE_INLINE TIKI_ON
-
-#if TIKI_ENABLED( TIKI_USE_INLINE )
-#	if TIKI_ENABLED( TIKI_BUILD_MSVC )
-#		define TIKI_INLINE			inline
-#		define TIKI_FORCE_INLINE	inline //__forceinline
-#		define TIKI_NO_INLINE		__declspec(noinline)
-#	elif TIKI_ENABLED( TIKI_BUILD_GCC ) || TIKI_ENABLED( TIKI_BUILD_CLANG )
-#		define TIKI_INLINE			inline
-#		define TIKI_FORCE_INLINE	inline //__attribute__((always_inline))
-#		define TIKI_NO_INLINE		__attribute__((noinline))
-#	else
-#		error Platform not implemented
-#	endif
-#else
-#	define TIKI_INLINE
-#	define TIKI_FORCE_INLINE
-#	define TIKI_NO_INLINE
-#endif
-
-#if TIKI_ENABLED( TIKI_BUILD_MSVC )
-#	define TIKI_ALIGN_PREFIX( var )		__declspec( align( var ) )
-#	define TIKI_ALIGN_POSTFIX( var )
-#	define TIKI_ALIGNOF( type )			( __alignof( type ) )
-
+//#define TIKI_USE_INLINE TIKI_ON
+//
+//#if TIKI_ENABLED( TIKI_USE_INLINE )
+//#	if TIKI_ENABLED( TIKI_COMPILER_MSVC )
+//#		define inline			inline
+//#		define TIKI_FORCE_INLINE	inline //__forceinline
+//#		define TIKI_NO_INLINE		__declspec(noinline)
+//#	elif TIKI_ENABLED( TIKI_COMPILER_GCC ) || TIKI_ENABLED( TIKI_COMPILER_CLANG )
+//#		define inline			inline
+//#		define TIKI_FORCE_INLINE	inline //__attribute__((always_inline))
+//#		define TIKI_NO_INLINE		__attribute__((noinline))
+//#	else
+//#		error Platform not implemented
+//#	endif
+//#else
+//#	define inline
+//#	define TIKI_FORCE_INLINE
+//#	define TIKI_NO_INLINE
+//#endif
+//
+//#if TIKI_ENABLED( TIKI_COMPILER_MSVC )
+//#	define TIKI_ALIGN_PREFIX( var )		__declspec( align( var ) )
+//#	define TIKI_ALIGN_POSTFIX( var )
+//#	define TIKI_ALIGNOF( type )			( __alignof( type ) )
+//
+//#	define TIKI_CPP_11					TIKI_ON
+//#	define TIKI_CPP_14					TIKI_ON
+//#	define TIKI_CPP_17					TIKI_OFF
+//
+//#	define TIKI_OVERRIDE				override
+//#	define TIKI_FINAL					sealed
+//#elif TIKI_ENABLED( TIKI_COMPILER_GCC ) || TIKI_ENABLED( TIKI_COMPILER_CLANG )
+//#	define TIKI_ALIGN_PREFIX( var )
+//#	define TIKI_ALIGN_POSTFIX( var )	__attribute__( ( aligned( var ) ) )
+//#	define TIKI_ALIGNOF( type )			( __alignof__( type ) )
+//
+#if __cplusplus >= 201103L
 #	define TIKI_CPP_11					TIKI_ON
-#	define TIKI_CPP_14					TIKI_ON
-#	define TIKI_CPP_17					TIKI_OFF
-
-#	define TIKI_OVERRIDE				override
-#	define TIKI_FINAL					sealed
-#elif TIKI_ENABLED( TIKI_BUILD_GCC ) || TIKI_ENABLED( TIKI_BUILD_CLANG )
-#	define TIKI_ALIGN_PREFIX( var )
-#	define TIKI_ALIGN_POSTFIX( var )	__attribute__( ( aligned( var ) ) )
-#	define TIKI_ALIGNOF( type )			( __alignof__( type ) )
-
-#	if __cplusplus >= 201103L
-#		define TIKI_CPP_11					TIKI_ON
-#	else
-#		define TIKI_CPP_11					TIKI_OFF
-#	endif
-
-#	if __cplusplus >= 201402L
-#		define TIKI_CPP_14					TIKI_ON
-#	else
-#		define TIKI_CPP_14					TIKI_OFF
-#	endif
-
-#	if __cplusplus >= 201703L
-#		define TIKI_CPP_17					TIKI_ON
-#	else
-#		define TIKI_CPP_17					TIKI_OFF
-#	endif
-
-#	if TIKI_ENABLED( TIKI_CPP_11 )
-#		define TIKI_OVERRIDE				override
-#		define TIKI_FINAL					final
-#	else
-#		define TIKI_OVERRIDE
-#		define TIKI_FINAL
-#	endif
+#else
+#	define TIKI_CPP_11					TIKI_OFF
 #endif
 
-#define TIKI_OVERRIDE_FINAL				TIKI_OVERRIDE TIKI_FINAL
+#if __cplusplus >= 201402L
+#	define TIKI_CPP_14					TIKI_ON
+#else
+#	define TIKI_CPP_14					TIKI_OFF
+#endif
 
-#if TIKI_DISABLED( TIKI_CPP_11 )
+#if __cplusplus >= 201703L
+#	define TIKI_CPP_17					TIKI_ON
+#else
+#	define TIKI_CPP_17					TIKI_OFF
+#endif
+//
+//#	if TIKI_ENABLED( TIKI_CPP_11 )
+//#		define TIKI_OVERRIDE				override
+//#		define TIKI_FINAL					final
+//#	else
+//#		define TIKI_OVERRIDE
+//#		define TIKI_FINAL
+//#	endif
+//#endif
+//
+//#define TIKI_OVERRIDE_FINAL				TIKI_OVERRIDE TIKI_FINAL
+
+#if TIKI_DISABLED( TIKI_CPP_11 ) && false
 #	define TIKI_NONCOPYABLE_CLASS( class_name )		\
 		private:										\
 			class_name ( const class_name & );			\

@@ -13,7 +13,7 @@ namespace tiki
 		TIKI_ASSERT( m_pResourceWriter == nullptr );
 	}
 
-	void ResourceSectionWriter::create( ResourceWriter* pResourceWriter, uintreg sectionId )
+	void ResourceSectionWriter::create( ResourceWriter* pResourceWriter, uintsize sectionId )
 	{
 		m_pResourceWriter	= pResourceWriter;
 		m_sectionId			= sectionId;
@@ -26,10 +26,10 @@ namespace tiki
 		m_sectionData.dispose();
 	}
 
-	uintreg ResourceSectionWriter::getCurrentSize() const
+	uintsize ResourceSectionWriter::getCurrentSize() const
 	{
 		TIKI_ASSERT( m_pResourceWriter != nullptr );
-		return (uintreg)m_sectionData.getLength();
+		return (uintsize)m_sectionData.getLength();
 	}
 
 	ReferenceKey ResourceSectionWriter::addString( const DynamicString& text )
@@ -51,7 +51,7 @@ namespace tiki
 		ReferenceKey key;
 		key.type					= ReferenceType_Pointer;
 		key.identifier				= m_sectionId;
-		key.offsetInTargetSection	= (uintreg)m_sectionData.getLength();
+		key.offsetInTargetSection	= (uintsize)m_sectionData.getLength();
 
 		return key;
 	}
@@ -62,7 +62,7 @@ namespace tiki
 		return *m_pResourceWriter;
 	}
 
-	void ResourceSectionWriter::writeAlignment( uintreg alignment )
+	void ResourceSectionWriter::writeAlignment( uintsize alignment )
 	{
 		TIKI_ASSERT( m_pResourceWriter != nullptr );
 
@@ -83,7 +83,7 @@ namespace tiki
 		{
 			ResourceReferenceData& data = m_sectionReferences.add();
 			data.key				= *pKey;
-			data.offsetInSection	= uintreg( m_sectionData.getLength() );
+			data.offsetInSection	= uintsize( m_sectionData.getLength() );
 		}
 
 		// reserve space for the pointer
@@ -91,7 +91,7 @@ namespace tiki
 		m_sectionData.write( &zero, 8u );
 	}
 
-	void ResourceSectionWriter::writeData( const void* pData, uintreg length )
+	void ResourceSectionWriter::writeData( const void* pData, uintsize length )
 	{
 		TIKI_ASSERT( m_pResourceWriter != nullptr );
 		m_sectionData.write( pData, length );

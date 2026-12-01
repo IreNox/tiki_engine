@@ -7,7 +7,7 @@
 #include <stdio.h>
 #include <string.h>
 
-#if TIKI_ENABLED( TIKI_BUILD_MSVC )
+#if TIKI_ENABLED( TIKI_COMPILER_MSVC )
 #	include <crtdbg.h>
 #	include <windows.h>
 #elif TIKI_ENABLED( TIKI_PLATFORM_LINUX )
@@ -26,7 +26,7 @@ namespace tiki
 
 	void debug::traceInternal( const char* pFormat, TraceLevel level, va_list pArgs )
 	{
-#if TIKI_ENABLED( TIKI_BUILD_MSVC )
+#if TIKI_ENABLED( TIKI_COMPILER_MSVC )
 #	pragma warning(push)
 #	pragma warning(disable: 4996)
 		const uint formattedStringLength = _vsnprintf( nullptr, 0u, pFormat, pArgs );
@@ -37,7 +37,7 @@ namespace tiki
 #endif
 
 		DynamicString message( formattedStringLength );
-#if TIKI_ENABLED( TIKI_BUILD_MSVC )
+#if TIKI_ENABLED( TIKI_COMPILER_MSVC )
 		_vsprintf_s_l(
 			(char*)message.cStr(),
 			formattedStringLength + 1u,
