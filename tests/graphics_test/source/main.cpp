@@ -1,6 +1,6 @@
 #include "tiki/base/platform.hpp"
 
-#include "graphics_test.h"
+#include "graphics_test.hpp"
 
 namespace tiki
 {

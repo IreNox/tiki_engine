@@ -42,22 +42,12 @@ namespace tiki
 
 	struct GraphicsSystemParameters
 	{
-		GraphicsSystemParameters()
-		{
-			backBufferWidth		= 0u;
-			backBufferHeight	= 0u;
-			backBufferFormat	= PixelFormat_Invalid;
-			fullScreen			= false;
+		uint16					backBufferWidth		= 0u;
+		uint16					backBufferHeight	= 0u;
+		PixelFormat				backBufferFormat	= PixelFormat_Invalid;
+		bool					fullScreen			= false;
 
-			pWindowHandle		= nullptr;
-		}
-
-		uint16					backBufferWidth;
-		uint16					backBufferHeight;
-		PixelFormat				backBufferFormat;
-		bool					fullScreen;
-
-		void*					pWindowHandle;
+		void*					pWindowHandle		= nullptr;
 	};
 
 	class GraphicsSystem
