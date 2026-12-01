@@ -1,10 +1,22 @@
 #include "tiki/base/platform.hpp"
 
+#include "graphics_test.h"
 
 namespace tiki
 {
 	int mainEntryPoint()
 	{
+		tiki::GraphicsTest test;
+		if( !test.create() )
+		{
+			return 1;
+		}
+
+		test.update();
+		test.render();
+
+		test.dispose();
+
 		//HttpClient client;
 		//if ( !client.create() )
 		//{

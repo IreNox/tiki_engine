@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<tikiproject>
+	<name>graphics_test</name>
+	<description></description>
+	<version>0.1.0</version>
+	<platforms>
+		<platform>windows</platform>
+		<!--platform>linux</platform>
+		<platform>android</platform-->
+	</platforms>
+	<shader_includes>
+		<shader_include>../../modules/runtime/graphics/include</shader_include>
+		<shader_include>../../modules/runtime/renderer_2d/source/shader</shader_include>
+		<shader_include>../../modules/runtime/render_effects/source/shader</shader_include>
+	</shader_includes>
+</tikiproject>
