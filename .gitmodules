@@ -1,3 +1,6 @@
 [submodule "submodules/imui"]
 	path = submodules/imui
 	url = https://github.com/IreNox/imui.git
+[submodule "submodules/tiki_core"]
+	path = submodules/tiki_core
+	url = https://github.com/IreNox/tiki_core.git

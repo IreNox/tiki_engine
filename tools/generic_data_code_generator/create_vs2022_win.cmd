@@ -1,5 +1,5 @@
 @echo off
-..\..\buildtools\tiki_build\premake5.exe --to=build vs2019
+..\..\build_tools\tiki_build\premake_tb.exe --to=build vs2022
 if errorlevel 1 goto error
 goto exit
 

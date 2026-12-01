@@ -10,7 +10,7 @@ namespace tiki
 {
 	void printUsage()
 	{
-		TIKI_TRACE_ERROR( "Usage: generic_data_code_generator --content-dir=%CONTENT_DIR% --target-dir=%TARGET_DIR%\n" );
+		TIKI_TRACE_ERROR( "Usage: generic_data_code_generator --content-dir=%%CONTENT_DIR%% --target-dir=%%TARGET_DIR%%\n" );
 	}
 
 	int mainEntryPoint()
@@ -32,7 +32,7 @@ namespace tiki
 
 		GenericDataTypeCollection collection;
 
-		Project project;
+		Project project( targetDir );
 		if( !project.isValid() )
 		{
 			return 1;
